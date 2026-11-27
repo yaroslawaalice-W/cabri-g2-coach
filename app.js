@@ -7,13 +7,17 @@
 
   const DEFAULT_SETTINGS = {
     apiKey: "",
-    model: "gemini-2.5-flash",
+    model: "gemini-3.8-flash",
     ghRepo: "yaroslawaalice-W/cabri-g2-coach",
     ghToken: ""
   };
 
   let progress = loadJson(STORAGE_KEYS.PROGRESS, structuredClone(window.CABRI_DATA.DEFAULT_PROGRESS));
   let settings = loadJson(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS });
+  if (!settings.model || settings.model.startsWith("gemini-2.5")) {
+    settings.model = DEFAULT_SETTINGS.model;
+    saveJson(STORAGE_KEYS.SETTINGS, settings);
+  }
   let chatHistory = loadJson(STORAGE_KEYS.CHAT, []);
   let isBusy = false;
 
