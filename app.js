@@ -706,7 +706,7 @@
 
     const flushTable = () => {
       if (tableRows.length === 0) return;
-      const rows = tableRows.filter((r) => !/^\|[\s:-]+\|$/.test(r.trim()));
+      const rows = tableRows.filter((r) => !/^\|[\s|:-]+\|$/.test(r.trim()));
       if (rows.length > 0) {
         html += '<div class="table-wrap"><table>';
         rows.forEach((row, idx) => {
