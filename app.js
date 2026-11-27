@@ -14,7 +14,7 @@
 
   let progress = loadJson(STORAGE_KEYS.PROGRESS, structuredClone(window.CABRI_DATA.DEFAULT_PROGRESS));
   let settings = loadJson(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS });
-  if (!settings.model || settings.model.startsWith("gemini-2.5") || settings.model === "gemini-3.8-flash") {
+  if (!settings.model || settings.model.startsWith("gemini-2.5")) {
     settings.model = DEFAULT_SETTINGS.model;
     saveJson(STORAGE_KEYS.SETTINGS, settings);
   }
@@ -317,26 +317,38 @@
     ].join("\n");
   }
 
-  async function callGeminiWithRetry(url, payload, loadingEl) {
-    const maxAttempts = 3;
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (res.ok) return data;
+  async function callGeminiWithRetry(primaryModel, payload, loadingEl) {
+    const modelsToTry = primaryModel === "gemini-4-hydrogen"
+      ? ["gemini-4-hydrogen", "gemini-3.8-flash"]
+      : [primaryModel];
 
-      const msg = data.error?.message || `HTTP ${res.status}`;
-      const isTransient = res.status === 503 || res.status === 429 || /high demand|overloaded|try again/i.test(msg);
-      if (isTransient && attempt < maxAttempts) {
-        loadingEl.innerHTML = renderMarkdown(`_Model busy, retrying (${attempt}/${maxAttempts - 1})..._`);
-        await sleep(1800 * attempt);
-        continue;
+    let lastError = null;
+    for (const model of modelsToTry) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) return data;
+
+        const msg = data.error?.message || `HTTP ${res.status}`;
+        lastError = new Error(msg);
+        const isTransient = res.status === 503 || res.status === 429 || /high demand|overloaded|try again/i.test(msg);
+        if (!isTransient) throw lastError;
+
+        if (attempt === 1) {
+          loadingEl.innerHTML = renderMarkdown(`_${model} busy, retrying..._`);
+          await sleep(1400);
+        }
       }
-      throw new Error(msg);
+      if (model === "gemini-4-hydrogen") {
+        loadingEl.innerHTML = renderMarkdown(`_Gemini 4 Hydrogen is overloaded, switching to Gemini 3.8 Flash..._`);
+      }
     }
+    throw lastError || new Error("Request failed.");
   }
 
   async function sendUserMessage(text) {
@@ -368,10 +380,8 @@
       }));
 
       const model = settings.model || DEFAULT_SETTINGS.model;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
-
       const data = await callGeminiWithRetry(
-        url,
+        model,
         {
           systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
           contents,
@@ -395,7 +405,7 @@
       scrollToBottom();
     } catch (err) {
       loadingEl.innerHTML = renderMarkdown(
-        `**Error:** ${err.message}\n\n_Tip: If this persists, open **Settings** and tap **Refresh Available Models from Key** to switch models temporarily._`
+        `**Error:** ${err.message}\n\n_Tip: Open **Settings** and tap **Refresh Available Models from Key** to pick another model._`
       );
     } finally {
       isBusy = false;
