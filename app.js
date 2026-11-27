@@ -66,6 +66,10 @@
     localStorage.setItem(key, JSON.stringify(value));
   }
 
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
   function init() {
     bindEvents();
     populateSettingsForm();
@@ -313,6 +317,28 @@
     ].join("\n");
   }
 
+  async function callGeminiWithRetry(url, payload, loadingEl) {
+    const maxAttempts = 3;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok) return data;
+
+      const msg = data.error?.message || `HTTP ${res.status}`;
+      const isTransient = res.status === 503 || res.status === 429 || /high demand|overloaded|try again/i.test(msg);
+      if (isTransient && attempt < maxAttempts) {
+        loadingEl.innerHTML = renderMarkdown(`_Model busy, retrying (${attempt}/${maxAttempts - 1})..._`);
+        await sleep(1800 * attempt);
+        continue;
+      }
+      throw new Error(msg);
+    }
+  }
+
   async function sendUserMessage(text) {
     if (!settings.apiKey) {
       switchTab("settings");
@@ -344,22 +370,17 @@
       const model = settings.model || DEFAULT_SETTINGS.model;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
 
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const data = await callGeminiWithRetry(
+        url,
+        {
           systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
           contents,
           generationConfig: {
             temperature: 0.3
           }
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || `HTTP ${res.status}`);
-      }
+        },
+        loadingEl
+      );
 
       const rawReply =
         data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
@@ -373,7 +394,9 @@
       appendMessageEl("assistant", cleanText, savedSummary);
       scrollToBottom();
     } catch (err) {
-      loadingEl.innerHTML = renderMarkdown(`**Error:** ${err.message}`);
+      loadingEl.innerHTML = renderMarkdown(
+        `**Error:** ${err.message}\n\n_Tip: If this persists, open **Settings** and tap **Refresh Available Models from Key** to switch models temporarily._`
+      );
     } finally {
       isBusy = false;
       els.sendBtn.disabled = false;
