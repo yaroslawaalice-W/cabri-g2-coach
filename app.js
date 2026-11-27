@@ -1,0 +1,524 @@
+(function () {
+  const STORAGE_KEYS = {
+    PROGRESS: "cabri_progress_v1",
+    SETTINGS: "cabri_settings_v1",
+    CHAT: "cabri_chat_v1"
+  };
+
+  const DEFAULT_SETTINGS = {
+    apiKey: "",
+    model: "gemini-2.5-flash",
+    ghRepo: "yaroslawaalice-W/cabri-g2-coach",
+    ghToken: ""
+  };
+
+  let progress = loadJson(STORAGE_KEYS.PROGRESS, structuredClone(window.CABRI_DATA.DEFAULT_PROGRESS));
+  let settings = loadJson(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS });
+  let chatHistory = loadJson(STORAGE_KEYS.CHAT, []);
+  let isBusy = false;
+
+  const els = {
+    statusSubtitle: document.getElementById("statusSubtitle"),
+    setupBanner: document.getElementById("setupBanner"),
+    goToSettingsBtn: document.getElementById("goToSettingsBtn"),
+    newSessionBtn: document.getElementById("newSessionBtn"),
+    tabs: document.querySelectorAll(".tab"),
+    panels: document.querySelectorAll(".tab-panel"),
+    quickActions: document.getElementById("quickActions"),
+    chatFeed: document.getElementById("chatFeed"),
+    chatForm: document.getElementById("chatForm"),
+    chatInput: document.getElementById("chatInput"),
+    sendBtn: document.getElementById("sendBtn"),
+    syncBadge: document.getElementById("syncBadge"),
+    statNextDay: document.getElementById("statNextDay"),
+    statCompletedCount: document.getElementById("statCompletedCount"),
+    statQuizCount: document.getElementById("statQuizCount"),
+    completedDaysList: document.getElementById("completedDaysList"),
+    weakSpotsList: document.getElementById("weakSpotsList"),
+    quizHistoryList: document.getElementById("quizHistoryList"),
+    pullGithubBtn: document.getElementById("pullGithubBtn"),
+    pushGithubBtn: document.getElementById("pushGithubBtn"),
+    exportJsonBtn: document.getElementById("exportJsonBtn"),
+    importJsonBtn: document.getElementById("importJsonBtn"),
+    apiKeyInput: document.getElementById("apiKeyInput"),
+    modelSelect: document.getElementById("modelSelect"),
+    ghRepoInput: document.getElementById("ghRepoInput"),
+    ghTokenInput: document.getElementById("ghTokenInput"),
+    saveSettingsBtn: document.getElementById("saveSettingsBtn"),
+    settingsSavedMsg: document.getElementById("settingsSavedMsg")
+  };
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  function init() {
+    bindEvents();
+    populateSettingsForm();
+    renderProgressUI();
+    renderChat();
+    updateBanner();
+    if (settings.ghToken && settings.ghRepo) {
+      pullFromGithub(true);
+    }
+  }
+
+  function bindEvents() {
+    els.tabs.forEach((tab) => {
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    });
+
+    els.goToSettingsBtn.addEventListener("click", () => switchTab("settings"));
+
+    els.newSessionBtn.addEventListener("click", () => {
+      chatHistory = [];
+      saveJson(STORAGE_KEYS.CHAT, chatHistory);
+      renderChat();
+    });
+
+    els.quickActions.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-prompt]");
+      if (!btn || isBusy) return;
+      let prompt = btn.dataset.prompt;
+      if (prompt === "completed current day") {
+        prompt = `completed day ${progress.next_day}`;
+      }
+      sendUserMessage(prompt);
+    });
+
+    els.chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = els.chatInput.value.trim();
+      if (!text || isBusy) return;
+      els.chatInput.value = "";
+      autoResizeInput();
+      sendUserMessage(text);
+    });
+
+    els.chatInput.addEventListener("input", autoResizeInput);
+
+    els.saveSettingsBtn.addEventListener("click", () => {
+      settings = {
+        apiKey: els.apiKeyInput.value.trim(),
+        model: els.modelSelect.value,
+        ghRepo: els.ghRepoInput.value.trim() || DEFAULT_SETTINGS.ghRepo,
+        ghToken: els.ghTokenInput.value.trim()
+      };
+      saveJson(STORAGE_KEYS.SETTINGS, settings);
+      updateBanner();
+      renderProgressUI();
+      els.settingsSavedMsg.classList.remove("hidden");
+      setTimeout(() => els.settingsSavedMsg.classList.add("hidden"), 2200);
+    });
+
+    els.pullGithubBtn.addEventListener("click", () => pullFromGithub(false));
+    els.pushGithubBtn.addEventListener("click", () => pushToGithub(false));
+
+    els.exportJsonBtn.addEventListener("click", async () => {
+      const text = JSON.stringify(progress, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Progress JSON copied to clipboard.");
+      } catch {
+        prompt("Copy your progress JSON:", text);
+      }
+    });
+
+    els.importJsonBtn.addEventListener("click", () => {
+      const raw = prompt("Paste progress_log.json contents:");
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.completed_days) || typeof parsed.next_day !== "number") {
+          throw new Error("Invalid schema");
+        }
+        progress = parsed;
+        saveJson(STORAGE_KEYS.PROGRESS, progress);
+        renderProgressUI();
+        alert("Progress imported.");
+      } catch {
+        alert("Invalid JSON format. Nothing changed.");
+      }
+    });
+  }
+
+  function autoResizeInput() {
+    els.chatInput.style.height = "auto";
+    els.chatInput.style.height = Math.min(els.chatInput.scrollHeight, 120) + "px";
+  }
+
+  function switchTab(name) {
+    els.tabs.forEach((t) => {
+      const active = t.dataset.tab === name;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    els.panels.forEach((p) => {
+      p.classList.toggle("active", p.id === `tab-${name}`);
+    });
+  }
+
+  function populateSettingsForm() {
+    els.apiKeyInput.value = settings.apiKey || "";
+    els.modelSelect.value = settings.model || DEFAULT_SETTINGS.model;
+    els.ghRepoInput.value = settings.ghRepo || DEFAULT_SETTINGS.ghRepo;
+    els.ghTokenInput.value = settings.ghToken || "";
+  }
+
+  function updateBanner() {
+    els.setupBanner.classList.toggle("hidden", Boolean(settings.apiKey));
+  }
+
+  function renderProgressUI() {
+    els.statusSubtitle.textContent = `EHLE • Day ${progress.next_day} Next`;
+    els.statNextDay.textContent = String(progress.next_day);
+    els.statCompletedCount.textContent = `${progress.completed_days.length} / 37`;
+    els.statQuizCount.textContent = String((progress.quiz_history || []).length);
+    els.completedDaysList.textContent =
+      "Completed days: " + (progress.completed_days.length ? progress.completed_days.join(", ") : "None yet");
+
+    const completeBtn = els.quickActions.querySelector('[data-prompt="completed current day"]');
+    if (completeBtn) {
+      completeBtn.textContent = `Complete Day ${progress.next_day}`;
+    }
+
+    els.syncBadge.textContent = settings.ghToken ? "Local + GitHub Sync" : "Saved Locally";
+
+    els.weakSpotsList.innerHTML = "";
+    (progress.weak_spots_to_drill || []).forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      els.weakSpotsList.appendChild(li);
+    });
+
+    els.quizHistoryList.innerHTML = "";
+    (progress.quiz_history || []).slice().reverse().forEach((q) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${escapeHtml(q.score)}</strong> — ${escapeHtml(q.topic)}`;
+      els.quizHistoryList.appendChild(li);
+    });
+  }
+
+  function renderChat() {
+    els.chatFeed.innerHTML = "";
+    if (chatHistory.length === 0) {
+      const note = document.createElement("div");
+      note.className = "msg system-note";
+      note.textContent = `Fresh session ready (Day ${progress.next_day} loaded). Tap "Today's Lesson" or start a quiz.`;
+      els.chatFeed.appendChild(note);
+      return;
+    }
+
+    chatHistory.forEach((m) => {
+      appendMessageEl(m.role, m.text, m.progressSaved);
+    });
+    scrollToBottom();
+  }
+
+  function appendMessageEl(role, text, progressSaved) {
+    const div = document.createElement("div");
+    div.className = `msg ${role}`;
+    if (role === "user") {
+      div.textContent = text;
+    } else {
+      div.innerHTML = renderMarkdown(text);
+      if (progressSaved) {
+        const badge = document.createElement("div");
+        badge.className = "progress-pill";
+        badge.textContent = progressSaved;
+        div.appendChild(badge);
+      }
+    }
+    els.chatFeed.appendChild(div);
+    return div;
+  }
+
+  function scrollToBottom() {
+    els.chatFeed.scrollTop = els.chatFeed.scrollHeight;
+  }
+
+  function buildSystemPrompt() {
+    return [
+      window.CABRI_DATA.SKILL_INSTRUCTIONS,
+      "\n---\n## Pilot & Aircraft Data\n",
+      window.CABRI_DATA.PILOT_AND_AIRCRAFT_DATA,
+      "\n---\n## Current Progress JSON (Live State)\n```json\n",
+      JSON.stringify(progress, null, 2),
+      "\n```"
+    ].join("\n");
+  }
+
+  async function sendUserMessage(text) {
+    if (!settings.apiKey) {
+      switchTab("settings");
+      alert("Please add your Gemini API key first.");
+      return;
+    }
+
+    isBusy = true;
+    els.sendBtn.disabled = true;
+
+    if (chatHistory.length === 0) {
+      els.chatFeed.innerHTML = "";
+    }
+
+    chatHistory.push({ role: "user", text });
+    appendMessageEl("user", text);
+    saveJson(STORAGE_KEYS.CHAT, chatHistory);
+    scrollToBottom();
+
+    const loadingEl = appendMessageEl("assistant", "_Thinking..._");
+    scrollToBottom();
+
+    try {
+      const contents = chatHistory.map((m) => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+
+      const model = settings.model || DEFAULT_SETTINGS.model;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+          contents,
+          generationConfig: {
+            temperature: 0.3
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `HTTP ${res.status}`);
+      }
+
+      const rawReply =
+        data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
+        "No response returned.";
+
+      const { cleanText, savedSummary } = await handleProgressUpdate(rawReply);
+
+      loadingEl.remove();
+      chatHistory.push({ role: "assistant", text: cleanText, progressSaved: savedSummary });
+      saveJson(STORAGE_KEYS.CHAT, chatHistory);
+      appendMessageEl("assistant", cleanText, savedSummary);
+      scrollToBottom();
+    } catch (err) {
+      loadingEl.innerHTML = renderMarkdown(`**Error:** ${err.message}`);
+    } finally {
+      isBusy = false;
+      els.sendBtn.disabled = false;
+    }
+  }
+
+  async function handleProgressUpdate(reply) {
+    const match = reply.match(/<progress_update>\s*([\s\S]*?)\s*<\/progress_update>/i);
+    if (!match) {
+      return { cleanText: reply.trim(), savedSummary: null };
+    }
+
+    const cleanText = reply.replace(match[0], "").trim();
+    try {
+      const jsonStr = match[1].replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const updated = JSON.parse(jsonStr);
+      if (Array.isArray(updated.completed_days) && typeof updated.next_day === "number") {
+        progress = updated;
+        saveJson(STORAGE_KEYS.PROGRESS, progress);
+        renderProgressUI();
+
+        let syncNote = `Progress saved (Day ${progress.next_day} next)`;
+        if (settings.ghToken && settings.ghRepo) {
+          const synced = await pushToGithub(true);
+          if (synced) syncNote += " • Synced to GitHub";
+        }
+        return { cleanText, savedSummary: syncNote };
+      }
+    } catch (e) {
+      console.warn("Failed to parse progress_update:", e);
+    }
+    return { cleanText, savedSummary: null };
+  }
+
+  async function pullFromGithub(silent) {
+    if (!settings.ghToken || !settings.ghRepo) {
+      if (!silent) alert("Add your GitHub Repo and Token in Settings first.");
+      return false;
+    }
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${settings.ghRepo}/contents/progress_log.json`,
+        {
+          headers: {
+            Authorization: `Bearer ${settings.ghToken}`,
+            Accept: "application/vnd.github+json"
+          }
+        }
+      );
+      if (!res.ok) throw new Error(`GitHub ${res.status}`);
+      const data = await res.json();
+      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
+      const parsed = JSON.parse(decoded);
+      if (Array.isArray(parsed.completed_days) && typeof parsed.next_day === "number") {
+        progress = parsed;
+        saveJson(STORAGE_KEYS.PROGRESS, progress);
+        renderProgressUI();
+        if (!silent) alert(`Pulled Day ${progress.next_day} from GitHub.`);
+        return true;
+      }
+    } catch (err) {
+      if (!silent) alert(`Pull failed: ${err.message}`);
+    }
+    return false;
+  }
+
+  async function pushToGithub(silent) {
+    if (!settings.ghToken || !settings.ghRepo) {
+      if (!silent) alert("Add your GitHub Repo and Token in Settings first.");
+      return false;
+    }
+    try {
+      const apiUrl = `https://api.github.com/repos/${settings.ghRepo}/contents/progress_log.json`;
+      let sha;
+      const getRes = await fetch(apiUrl, {
+        headers: {
+          Authorization: `Bearer ${settings.ghToken}`,
+          Accept: "application/vnd.github+json"
+        }
+      });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const contentStr = JSON.stringify(progress, null, 2) + "\n";
+      const b64 = btoa(unescape(encodeURIComponent(contentStr)));
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${settings.ghToken}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: `Update Cabri G2 progress (Next: Day ${progress.next_day})`,
+          content: b64,
+          sha
+        })
+      });
+      if (!putRes.ok) throw new Error(`GitHub ${putRes.status}`);
+      if (!silent) alert("Progress pushed to GitHub.");
+      return true;
+    } catch (err) {
+      if (!silent) alert(`Push failed: ${err.message}`);
+      return false;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatInline(text) {
+    return text
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function renderMarkdown(md) {
+    const escaped = escapeHtml(md);
+    const lines = escaped.split(/\r?\n/);
+    let html = "";
+    let inList = null;
+    let tableRows = [];
+
+    const flushList = () => {
+      if (inList) {
+        html += `</${inList}>`;
+        inList = null;
+      }
+    };
+
+    const flushTable = () => {
+      if (tableRows.length === 0) return;
+      const rows = tableRows.filter((r) => !/^\|[\s:-]+\|$/.test(r.trim()));
+      if (rows.length > 0) {
+        html += '<div class="table-wrap"><table>';
+        rows.forEach((row, idx) => {
+          const cells = row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|");
+          const tag = idx === 0 ? "th" : "td";
+          html += "<tr>" + cells.map((c) => `<${tag}>${formatInline(c.trim())}</${tag}>`).join("") + "</tr>";
+        });
+        html += "</table></div>";
+      }
+      tableRows = [];
+    };
+
+    for (const line of lines) {
+      if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
+        flushList();
+        tableRows.push(line);
+        continue;
+      } else {
+        flushTable();
+      }
+
+      if (/^###\s+/.test(line)) {
+        flushList();
+        html += `<h3>${formatInline(line.replace(/^###\s+/, ""))}</h3>`;
+      } else if (/^##\s+/.test(line)) {
+        flushList();
+        html += `<h2>${formatInline(line.replace(/^##\s+/, ""))}</h2>`;
+      } else if (/^#\s+/.test(line)) {
+        flushList();
+        html += `<h1>${formatInline(line.replace(/^#\s+/, ""))}</h1>`;
+      } else if (/^\s*[-*]\s+/.test(line)) {
+        if (inList !== "ul") {
+          flushList();
+          inList = "ul";
+          html += "<ul>";
+        }
+        html += `<li>${formatInline(line.replace(/^\s*[-*]\s+/, ""))}</li>`;
+      } else if (/^\s*\d+\.\s+/.test(line)) {
+        if (inList !== "ol") {
+          flushList();
+          inList = "ol";
+          html += "<ol>";
+        }
+        html += `<li>${formatInline(line.replace(/^\s*\d+\.\s+/, ""))}</li>`;
+      } else if (line.trim() === "---") {
+        flushList();
+        html += "<hr />";
+      } else if (line.trim() === "") {
+        flushList();
+      } else {
+        flushList();
+        html += `<p>${formatInline(line)}</p>`;
+      }
+    }
+
+    flushList();
+    flushTable();
+    return html;
+  }
+
+  init();
+})();
