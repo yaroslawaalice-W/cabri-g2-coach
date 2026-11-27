@@ -308,8 +308,8 @@
     const answers = quiz.answers || (quiz.answers = {});
     const total = quiz.questions.length;
 
-    const answeredCount = Object.keys(answers).length;
-    const correctCount = quiz.questions.filter((q) => answers[q.id] === q.correct).length;
+    const answeredCount = quiz.questions.filter((q, idx) => Boolean(answers[String(idx)])).length;
+    const correctCount = quiz.questions.filter((q, idx) => answers[String(idx)] === q.correct).length;
 
     container.innerHTML = "";
 
@@ -333,7 +333,7 @@
       const optsWrap = document.createElement("div");
       optsWrap.className = "quiz-options";
 
-      const chosen = answers[q.id];
+      const chosen = answers[String(qIdx)];
       const isAnswered = Boolean(chosen);
 
       ["A", "B", "C", "D"].forEach((key) => {
@@ -352,7 +352,7 @@
         }
 
         btn.innerHTML = `<span class="opt-key">${key}.</span><span>${escapeHtml(q.options[key])}</span>`;
-        btn.addEventListener("click", () => handleQuizAnswer(container, msgObj, msgIndex, q.id, key));
+        btn.addEventListener("click", () => handleQuizAnswer(container, msgObj, msgIndex, qIdx, key));
         optsWrap.appendChild(btn);
       });
 
@@ -384,21 +384,22 @@
     }
   }
 
-  async function handleQuizAnswer(container, msgObj, msgIndex, questionId, chosenKey) {
+  async function handleQuizAnswer(container, msgObj, msgIndex, qIdx, chosenKey) {
     const quiz = msgObj.quiz;
     quiz.answers = quiz.answers || {};
-    if (quiz.answers[questionId]) return;
+    const qKey = String(qIdx);
+    if (quiz.answers[qKey]) return;
 
-    quiz.answers[questionId] = chosenKey;
+    quiz.answers[qKey] = chosenKey;
 
     const total = quiz.questions.length;
-    const answeredCount = Object.keys(quiz.answers).length;
+    const answeredCount = quiz.questions.filter((q, idx) => Boolean(quiz.answers[String(idx)])).length;
 
     if (answeredCount === total && !quiz.completed) {
       quiz.completed = true;
-      const correctCount = quiz.questions.filter((q) => quiz.answers[q.id] === q.correct).length;
+      const correctCount = quiz.questions.filter((q, idx) => quiz.answers[String(idx)] === q.correct).length;
       const missedConcepts = quiz.questions
-        .filter((q) => quiz.answers[q.id] !== q.correct && q.concept)
+        .filter((q, idx) => quiz.answers[String(idx)] !== q.correct && q.concept)
         .map((q) => q.concept);
 
       progress.quiz_history = progress.quiz_history || [];
@@ -425,8 +426,10 @@
       msgObj.progressSaved = note;
     }
 
-    chatHistory[msgIndex] = msgObj;
-    saveJson(STORAGE_KEYS.CHAT, chatHistory);
+    if (msgIndex >= 0) {
+      chatHistory[msgIndex] = msgObj;
+      saveJson(STORAGE_KEYS.CHAT, chatHistory);
+    }
     renderInteractiveQuiz(container, msgObj, msgIndex);
   }
 
