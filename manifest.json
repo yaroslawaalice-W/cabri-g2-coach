@@ -1,0 +1,10 @@
+{
+  "name": "Cabri G2 Flight Coach",
+  "short_name": "Cabri G2",
+  "description": "Guimbal Cabri G2 ground study, EHLE MSFS drills, and adaptive quizzes",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#0b1117",
+  "orientation": "portrait"
+}
