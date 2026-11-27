@@ -7,14 +7,14 @@
 
   const DEFAULT_SETTINGS = {
     apiKey: "",
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     ghRepo: "yaroslawaalice-W/cabri-g2-coach",
     ghToken: ""
   };
 
   let progress = loadJson(STORAGE_KEYS.PROGRESS, structuredClone(window.CABRI_DATA.DEFAULT_PROGRESS));
   let settings = loadJson(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS });
-  if (!settings.model || settings.model.startsWith("gemini-2.5")) {
+  if (!settings.model || settings.model.startsWith("gemini-2.5") || settings.model === "gemini-3.8-flash") {
     settings.model = DEFAULT_SETTINGS.model;
     saveJson(STORAGE_KEYS.SETTINGS, settings);
   }
@@ -46,6 +46,7 @@
     importJsonBtn: document.getElementById("importJsonBtn"),
     apiKeyInput: document.getElementById("apiKeyInput"),
     modelSelect: document.getElementById("modelSelect"),
+    refreshModelsBtn: document.getElementById("refreshModelsBtn"),
     ghRepoInput: document.getElementById("ghRepoInput"),
     ghTokenInput: document.getElementById("ghTokenInput"),
     saveSettingsBtn: document.getElementById("saveSettingsBtn"),
@@ -110,6 +111,8 @@
 
     els.chatInput.addEventListener("input", autoResizeInput);
 
+    els.refreshModelsBtn.addEventListener("click", refreshAvailableModels);
+
     els.saveSettingsBtn.addEventListener("click", () => {
       settings = {
         apiKey: els.apiKeyInput.value.trim(),
@@ -155,6 +158,48 @@
     });
   }
 
+  async function refreshAvailableModels() {
+    const key = els.apiKeyInput.value.trim() || settings.apiKey;
+    if (!key) {
+      alert("Enter your Gemini API key first.");
+      return;
+    }
+    els.refreshModelsBtn.disabled = true;
+    els.refreshModelsBtn.textContent = "Loading models...";
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+      const models = (data.models || [])
+        .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent") && m.name.includes("gemini"))
+        .map((m) => ({
+          id: m.name.replace(/^models\//, ""),
+          label: m.displayName || m.name.replace(/^models\//, "")
+        }));
+
+      if (models.length === 0) throw new Error("No Gemini models found for this key.");
+
+      const current = els.modelSelect.value;
+      els.modelSelect.innerHTML = "";
+      models.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `${m.label} (${m.id})`;
+        els.modelSelect.appendChild(opt);
+      });
+
+      const preferred = models.find((m) => m.id === current) || models.find((m) => m.id.includes("hydrogen")) || models[0];
+      els.modelSelect.value = preferred.id;
+      alert(`Loaded ${models.length} models. Selected: ${preferred.id}`);
+    } catch (err) {
+      alert(`Could not load models: ${err.message}`);
+    } finally {
+      els.refreshModelsBtn.disabled = false;
+      els.refreshModelsBtn.textContent = "Refresh Available Models from Key";
+    }
+  }
+
   function autoResizeInput() {
     els.chatInput.style.height = "auto";
     els.chatInput.style.height = Math.min(els.chatInput.scrollHeight, 120) + "px";
@@ -173,7 +218,14 @@
 
   function populateSettingsForm() {
     els.apiKeyInput.value = settings.apiKey || "";
-    els.modelSelect.value = settings.model || DEFAULT_SETTINGS.model;
+    const targetModel = settings.model || DEFAULT_SETTINGS.model;
+    if (![...els.modelSelect.options].some((o) => o.value === targetModel)) {
+      const opt = document.createElement("option");
+      opt.value = targetModel;
+      opt.textContent = targetModel;
+      els.modelSelect.appendChild(opt);
+    }
+    els.modelSelect.value = targetModel;
     els.ghRepoInput.value = settings.ghRepo || DEFAULT_SETTINGS.ghRepo;
     els.ghTokenInput.value = settings.ghToken || "";
   }
