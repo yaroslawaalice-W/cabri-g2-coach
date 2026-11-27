@@ -114,7 +114,6 @@
     });
 
     els.chatInput.addEventListener("input", autoResizeInput);
-
     els.refreshModelsBtn.addEventListener("click", refreshAvailableModels);
 
     els.saveSettingsBtn.addEventListener("click", () => {
@@ -278,28 +277,157 @@
       return;
     }
 
-    chatHistory.forEach((m) => {
-      appendMessageEl(m.role, m.text, m.progressSaved);
+    chatHistory.forEach((m, idx) => {
+      appendMessageEl(m, idx);
     });
     scrollToBottom();
   }
 
-  function appendMessageEl(role, text, progressSaved) {
+  function appendMessageEl(msgObj, msgIndex) {
     const div = document.createElement("div");
-    div.className = `msg ${role}`;
-    if (role === "user") {
-      div.textContent = text;
+    div.className = `msg ${msgObj.role}`;
+    if (msgObj.role === "user") {
+      div.textContent = msgObj.text;
+    } else if (msgObj.quiz) {
+      renderInteractiveQuiz(div, msgObj, msgIndex);
     } else {
-      div.innerHTML = renderMarkdown(text);
-      if (progressSaved) {
+      div.innerHTML = renderMarkdown(msgObj.text);
+      if (msgObj.progressSaved) {
         const badge = document.createElement("div");
         badge.className = "progress-pill";
-        badge.textContent = progressSaved;
+        badge.textContent = msgObj.progressSaved;
         div.appendChild(badge);
       }
     }
     els.chatFeed.appendChild(div);
     return div;
+  }
+
+  function renderInteractiveQuiz(container, msgObj, msgIndex) {
+    const quiz = msgObj.quiz;
+    const answers = quiz.answers || (quiz.answers = {});
+    const total = quiz.questions.length;
+
+    const answeredCount = Object.keys(answers).length;
+    const correctCount = quiz.questions.filter((q) => answers[q.id] === q.correct).length;
+
+    container.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "quiz-header";
+    header.innerHTML = `
+      <span class="quiz-title">${escapeHtml(quiz.topic || "Cabri G2 Quiz")}</span>
+      <span class="quiz-score-pill">${answeredCount}/${total} answered • ${correctCount} correct</span>
+    `;
+    container.appendChild(header);
+
+    quiz.questions.forEach((q, qIdx) => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "quiz-question";
+
+      const stem = document.createElement("div");
+      stem.className = "quiz-stem";
+      stem.textContent = `${qIdx + 1}. ${q.stem}`;
+      qDiv.appendChild(stem);
+
+      const optsWrap = document.createElement("div");
+      optsWrap.className = "quiz-options";
+
+      const chosen = answers[q.id];
+      const isAnswered = Boolean(chosen);
+
+      ["A", "B", "C", "D"].forEach((key) => {
+        if (!q.options?.[key]) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option";
+        btn.disabled = isAnswered;
+
+        if (isAnswered) {
+          if (key === q.correct) {
+            btn.classList.add("correct");
+          } else if (key === chosen) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        btn.innerHTML = `<span class="opt-key">${key}.</span><span>${escapeHtml(q.options[key])}</span>`;
+        btn.addEventListener("click", () => handleQuizAnswer(container, msgObj, msgIndex, q.id, key));
+        optsWrap.appendChild(btn);
+      });
+
+      qDiv.appendChild(optsWrap);
+
+      if (isAnswered) {
+        const isRight = chosen === q.correct;
+        const exp = document.createElement("div");
+        exp.className = `quiz-explanation ${isRight ? "is-correct" : "is-wrong"}`;
+        exp.innerHTML = `<strong>${isRight ? "Correct!" : `Incorrect (Answer: ${escapeHtml(q.correct)})`}</strong><br>${formatInline(escapeHtml(q.explanation || ""))}`;
+        qDiv.appendChild(exp);
+      }
+
+      container.appendChild(qDiv);
+    });
+
+    if (answeredCount === total && total > 0) {
+      const summary = document.createElement("div");
+      summary.className = "quiz-summary";
+      summary.textContent = `Quiz Complete: ${correctCount} / ${total} (${Math.round((correctCount / total) * 100)}%)`;
+      container.appendChild(summary);
+    }
+
+    if (msgObj.progressSaved) {
+      const badge = document.createElement("div");
+      badge.className = "progress-pill";
+      badge.textContent = msgObj.progressSaved;
+      container.appendChild(badge);
+    }
+  }
+
+  async function handleQuizAnswer(container, msgObj, msgIndex, questionId, chosenKey) {
+    const quiz = msgObj.quiz;
+    quiz.answers = quiz.answers || {};
+    if (quiz.answers[questionId]) return;
+
+    quiz.answers[questionId] = chosenKey;
+
+    const total = quiz.questions.length;
+    const answeredCount = Object.keys(quiz.answers).length;
+
+    if (answeredCount === total && !quiz.completed) {
+      quiz.completed = true;
+      const correctCount = quiz.questions.filter((q) => quiz.answers[q.id] === q.correct).length;
+      const missedConcepts = quiz.questions
+        .filter((q) => quiz.answers[q.id] !== q.correct && q.concept)
+        .map((q) => q.concept);
+
+      progress.quiz_history = progress.quiz_history || [];
+      progress.quiz_history.push({
+        topic: quiz.topic || "Cabri G2 Quiz",
+        score: `${correctCount}/${total}`
+      });
+
+      progress.weak_spots_to_drill = progress.weak_spots_to_drill || [];
+      missedConcepts.forEach((c) => {
+        if (!progress.weak_spots_to_drill.includes(c)) {
+          progress.weak_spots_to_drill.push(c);
+        }
+      });
+
+      saveJson(STORAGE_KEYS.PROGRESS, progress);
+      renderProgressUI();
+
+      let note = `Score saved (${correctCount}/${total})`;
+      if (settings.ghToken && settings.ghRepo) {
+        const synced = await pushToGithub(true);
+        if (synced) note += " • Synced to GitHub";
+      }
+      msgObj.progressSaved = note;
+    }
+
+    chatHistory[msgIndex] = msgObj;
+    saveJson(STORAGE_KEYS.CHAT, chatHistory);
+    renderInteractiveQuiz(container, msgObj, msgIndex);
   }
 
   function scrollToBottom() {
@@ -365,18 +493,19 @@
       els.chatFeed.innerHTML = "";
     }
 
-    chatHistory.push({ role: "user", text });
-    appendMessageEl("user", text);
+    const userMsg = { role: "user", text };
+    chatHistory.push(userMsg);
+    appendMessageEl(userMsg, chatHistory.length - 1);
     saveJson(STORAGE_KEYS.CHAT, chatHistory);
     scrollToBottom();
 
-    const loadingEl = appendMessageEl("assistant", "_Thinking..._");
+    const loadingEl = appendMessageEl({ role: "assistant", text: "_Thinking..._" }, -1);
     scrollToBottom();
 
     try {
       const contents = chatHistory.map((m) => ({
         role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.text }]
+        parts: [{ text: m.quiz ? `[Interactive Quiz: ${m.quiz.topic} (${m.quiz.questions.length} questions)]` : m.text }]
       }));
 
       const model = settings.model || DEFAULT_SETTINGS.model;
@@ -396,12 +525,21 @@
         data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
         "No response returned.";
 
-      const { cleanText, savedSummary } = await handleProgressUpdate(rawReply);
-
+      const quizObj = parseQuizJson(rawReply);
       loadingEl.remove();
-      chatHistory.push({ role: "assistant", text: cleanText, progressSaved: savedSummary });
-      saveJson(STORAGE_KEYS.CHAT, chatHistory);
-      appendMessageEl("assistant", cleanText, savedSummary);
+
+      if (quizObj) {
+        const assistantMsg = { role: "assistant", text: "", quiz: quizObj, progressSaved: null };
+        chatHistory.push(assistantMsg);
+        saveJson(STORAGE_KEYS.CHAT, chatHistory);
+        appendMessageEl(assistantMsg, chatHistory.length - 1);
+      } else {
+        const { cleanText, savedSummary } = await handleProgressUpdate(rawReply);
+        const assistantMsg = { role: "assistant", text: cleanText, progressSaved: savedSummary };
+        chatHistory.push(assistantMsg);
+        saveJson(STORAGE_KEYS.CHAT, chatHistory);
+        appendMessageEl(assistantMsg, chatHistory.length - 1);
+      }
       scrollToBottom();
     } catch (err) {
       loadingEl.innerHTML = renderMarkdown(
@@ -411,6 +549,23 @@
       isBusy = false;
       els.sendBtn.disabled = false;
     }
+  }
+
+  function parseQuizJson(reply) {
+    const match = reply.match(/<quiz_json>\s*([\s\S]*?)\s*<\/quiz_json>/i);
+    if (!match) return null;
+    try {
+      const cleaned = match[1].replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const parsed = JSON.parse(cleaned);
+      if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+        parsed.answers = {};
+        parsed.completed = false;
+        return parsed;
+      }
+    } catch (e) {
+      console.warn("Failed to parse quiz_json:", e);
+    }
+    return null;
   }
 
   async function handleProgressUpdate(reply) {
