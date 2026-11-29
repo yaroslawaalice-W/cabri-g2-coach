@@ -4,9 +4,11 @@
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7
   ],
-  "next_day": 6,
+  "next_day": 8,
   "study_time_cet": "20:00",
   "quiz_history": [
     {
@@ -28,11 +30,16 @@
     {
       "topic": "Days 1-5 Comprehensive Test (30Q)",
       "score": "25/29"
+    },
+    {
+      "topic": "Days 6 & 7 Check Quiz",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
     "Pedal direction on power reduction & short-final ETL loss (down-collective = left pedal; up-collective = right pedal)",
     "Crosswind hover pedal logic (90-deg right crosswind weathercocks tail left -> requires MORE left pedal + right cyclic)",
+    "Tailwind weathercocking vs. transverse flow (10-20 KIAS vibration + right roll -> slight left cyclic)",
     "Ground effect total envelope (~7.2 m / 24 ft, 1 rotor diameter) vs. 3-ft practice hover height",
     "Power-Off VNE (110 KIAS) vs. Best Glide (80 KIAS)",
     "Approach control roles (collective = glide path / spot position on windshield; cyclic = closure rate)",
