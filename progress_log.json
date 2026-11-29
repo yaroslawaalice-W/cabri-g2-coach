@@ -1,13 +1,34 @@
 {
-  "completed_days": [1, 2, 3, 4, 5],
+  "completed_days": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "next_day": 6,
   "study_time_cet": "20:00",
   "quiz_history": [
-    { "topic": "Day 4: ETL & EHLE Circuit", "score": "3/4" },
-    { "topic": "Day 5: Approaches & VRS", "score": "3/4" },
-    { "topic": "Day 5: Expanded Approaches & VRS", "score": "20/20" },
-    { "topic": "Days 1-5 Comprehensive Test", "score": "43/50" },
-    { "topic": "Days 1-5 Comprehensive Test (30Q)", "score": "25/29" }
+    {
+      "topic": "Day 4: ETL & EHLE Circuit",
+      "score": "3/4"
+    },
+    {
+      "topic": "Day 5: Approaches & VRS",
+      "score": "3/4"
+    },
+    {
+      "topic": "Day 5: Expanded Approaches & VRS",
+      "score": "20/20"
+    },
+    {
+      "topic": "Days 1-5 Comprehensive Test",
+      "score": "43/50"
+    },
+    {
+      "topic": "Days 1-5 Comprehensive Test (30Q)",
+      "score": "25/29"
+    }
   ],
   "weak_spots_to_drill": [
     "Pedal direction on power reduction & short-final ETL loss (down-collective = left pedal; up-collective = right pedal)",
