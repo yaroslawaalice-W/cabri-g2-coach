@@ -11,9 +11,10 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
-  "next_day": 13,
+  "next_day": 14,
   "study_time_cet": "20:00",
   "quiz_history": [
     {
@@ -65,7 +66,7 @@
     "Pedal direction on power reduction & short-final ETL loss (down-collective = left pedal; up-collective = right pedal)",
     "Crosswind hover pedal logic (90-deg right crosswind weathercocks tail left -> requires MORE left pedal + right cyclic)",
     "Tailwind weathercocking vs. transverse flow (10-20 KIAS vibration + right roll -> slight left cyclic)",
-    "Ground effect total envelope (~7.2 m / 24 ft, 1 rotor diameter) vs. 3-ft practice hover height",
+    "Ground effect total envelope (~7.2 m / 24 ft, 1 rotor diameter) vs. 3-ft practice hover",
     "Power-Off VNE (110 KIAS) vs. Best Glide (80 KIAS)",
     "Approach control roles (collective = glide path / spot position on windshield; cyclic = closure rate)",
     "EHLE circuit directions (RWY 23 = Right-Hand; RWY 05 = Left-Hand) & frequencies (120.730 / 123.680 / 135.180)",
