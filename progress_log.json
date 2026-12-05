@@ -55,6 +55,10 @@
     {
       "topic": "Day 12: EPM Abnormals, Crosswind Transitions & Week 2 Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "Day 13: Week 2 Consolidation & Weak-Spot Check (10 Questions)",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -65,6 +69,8 @@
     "Power-Off VNE (110 KIAS) vs. Best Glide (80 KIAS)",
     "Approach control roles (collective = glide path / spot position on windshield; cyclic = closure rate)",
     "EHLE circuit directions (RWY 23 = Right-Hand; RWY 05 = Left-Hand) & frequencies (120.730 / 123.680 / 135.180)",
-    "Approach glide path (collective) & short-final ETL recovery"
+    "Approach glide path (collective) & short-final ETL recovery",
+    "HIGE vs. HOGE & ground effect envelope (~24 ft vs. 3-ft hover)",
+    "Short-final ETL loss recovery & pedal direction"
   ]
 }
