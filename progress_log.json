@@ -60,6 +60,10 @@
     {
       "topic": "Day 13: Week 2 Consolidation & Weak-Spot Check (10 Questions)",
       "score": "8/10"
+    },
+    {
+      "topic": "Day 14: Quick Stops, Decelerations & Weak-Spot Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -72,6 +76,7 @@
     "EHLE circuit directions (RWY 23 = Right-Hand; RWY 05 = Left-Hand) & frequencies (120.730 / 123.680 / 135.180)",
     "Approach glide path (collective) & short-final ETL recovery",
     "HIGE vs. HOGE & ground effect envelope (~24 ft vs. 3-ft hover)",
-    "Short-final ETL loss recovery & pedal direction"
+    "Short-final ETL loss recovery & pedal direction",
+    "Quick-stop VRS hazard & thresholds"
   ]
 }
