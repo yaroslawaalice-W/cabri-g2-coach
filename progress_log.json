@@ -74,6 +74,10 @@
     {
       "topic": "Days 14 & 15: Quick Stops, NR Control, VRS & Weak-Spot Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "Day 16: Confined Area Recon, Steep Approaches & Week 3 Drill (10 Questions)",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -88,6 +92,8 @@
     "HIGE vs. HOGE & ground effect envelope (~24 ft vs. 3-ft hover)",
     "Short-final ETL loss recovery & pedal direction",
     "Quick-stop VRS hazard & thresholds",
-    "Speeds (80/110 KIAS) & EHLE circuit directions/frequencies"
+    "Speeds (80/110 KIAS) & EHLE circuit directions/frequencies",
+    "Low Reconnaissance wire detection & offset technique",
+    "Speeds (Best Glide 80 KIAS / Power-Off VNE 110 KIAS)"
   ]
 }
