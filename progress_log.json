@@ -96,10 +96,13 @@
     {
       "topic": "Week 3: Departures, Slopes, Autos & Weak-Spot Drill (10 Questions)",
       "score": "10/10"
+    },
+    {
+      "topic": "Week 3/4 Systems, Emergencies & Weak-Spot Drill (10 Questions)",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "HIGE vs. HOGE & ground effect envelope (~24 ft vs. 3-ft hover)",
     "Pedal direction on power reduction & short-final ETL loss (down-collective = left pedal; up-collective = right pedal)",
     "Crosswind hover pedal logic (90-deg right crosswind weathercocks tail left -> requires MORE left pedal + right cyclic)",
     "Ground effect total envelope (~7.2 m / 24 ft, 1 rotor diameter) vs. 3-ft practice hover height",
@@ -110,6 +113,7 @@
     "Confined area obstacle-clearance departure",
     "Autorotation flare & touchdown cushion",
     "Hover engine failure yaw reaction & cushion",
-    "Fenestron thrust failure in cruise & run-on landing"
+    "Fenestron thrust failure in cruise & run-on landing",
+    "Dual ignition (Magneto vs. Plasma) & electrical failure"
   ]
 }
