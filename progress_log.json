@@ -115,10 +115,13 @@
     {
       "topic": "Week 3/4 Emergencies, Aerodynamics & Weak-Spot Drill (10 Questions)",
       "score": "9/10"
+    },
+    {
+      "topic": "Week 3/4 Systems, Aerodynamics & Weak-Spot Drill (10 Questions)",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Power-Off VNE (110 KIAS) vs. Best Glide (80 KIAS)",
     "Approach control roles (collective = glide path / spot position on windshield; cyclic = closure rate)",
     "EHLE circuit directions (RWY 23 = Right-Hand; RWY 05 = Left-Hand) & frequencies (120.730 / 123.680 / 135.180)",
     "Short-final ETL loss recovery & pedal direction",
@@ -129,6 +132,7 @@
     "Dual ignition (Magneto vs. Plasma) & electrical failure",
     "Dynamic rollover mechanics & collective reduction recovery",
     "Low Density Altitude (-802 ft) hover and engine performance",
-    "Retreating blade stall aerodynamics & recovery"
+    "Retreating blade stall aerodynamics & recovery",
+    "Leeward mechanical turbulence & LZ wind assessment"
   ]
 }
