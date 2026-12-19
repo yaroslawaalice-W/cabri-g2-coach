@@ -124,6 +124,10 @@
     {
       "topic": "Week 3/4: Emergencies, Aerodynamics & Weak-Spot Drill (10 Questions)",
       "score": "10/10"
+    },
+    {
+      "topic": "Week 3/4: Emergencies, Systems, Live-METAR Ops & Weak-Spot Drill (10 Questions)",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -134,10 +138,10 @@
     "Autorotation flare & touchdown cushion",
     "Hover engine failure yaw reaction & cushion",
     "Fenestron thrust failure in cruise & run-on landing",
-    "Dual ignition (Magneto vs. Plasma) & electrical failure",
     "Dynamic rollover mechanics & collective reduction recovery",
     "Low Density Altitude (-802 ft) hover and engine performance",
     "Retreating blade stall aerodynamics & recovery",
-    "Leeward mechanical turbulence & LZ wind assessment"
+    "Leeward mechanical turbulence & LZ wind assessment",
+    "Dual ignition (Magneto vs. Plasma) & electrical failure"
   ]
 }
