@@ -158,20 +158,24 @@
     {
       "topic": "Cabri G2 Sec 1/7 (EPM, BARC, Cabin), Aero & EHLE Ops",
       "score": "8/10"
+    },
+    {
+      "topic": "Flight School Priority (POH Sec 1/7 & Aero) + EHLE & Weak-Spot Mix",
+      "score": "5/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Retreating blade stall aerodynamics & recovery",
-    "Leeward mechanical turbulence & LZ wind assessment",
-    "Dual ignition (Magneto vs. Plasma) & electrical failure",
     "Vortex Ring State (VRS) Vuichard recovery (clockwise rotor)",
-    "EASA VFR day helicopter fuel reserve requirements",
-    "Low-level wind shear (decreasing headwind) on approach",
     "Cabri G2 Spheriflex rotor head & low-G flight hazards",
     "Hover engine failure yaw reaction & cushion",
     "Engine start induction fire procedure",
     "Tailwind hover weathercock stability & power demand",
     "Cabri G2 BARC vs EPM & BACKUP mode",
-    "Power-off NR control in autorotation turns"
+    "Power-off NR control in autorotation turns",
+    "POH Sec 7 EPM hot start & start arrow",
+    "POH Sec 7 cabin heater & engine fire",
+    "POH Sec 7 BARC fuel & NR thresholds",
+    "Low-level wind shear (decreasing headwind) on approach",
+    "EASA VFR day helicopter fuel reserve requirements"
   ]
 }
