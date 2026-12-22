@@ -138,13 +138,13 @@
     {
       "topic": "Week 4: Cabri G2 Ops, Live EHLE METAR & Weak-Spot Drill (10 Questions)",
       "score": "10/10"
+    },
+    {
+      "topic": "Week 4: Advanced Emergencies, Aerodynamics & X-Country Ops (10 Questions)",
+      "score": "6/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Approach control roles (collective = glide path / spot position on windshield; cyclic = closure rate)",
-    "EHLE circuit directions (RWY 23 = Right-Hand; RWY 05 = Left-Hand) & frequencies (120.730 / 123.680 / 135.180)",
-    "Short-final ETL loss recovery & pedal direction",
-    "Confined area obstacle-clearance departure",
     "Autorotation flare & touchdown cushion",
     "Hover engine failure yaw reaction & cushion",
     "Fenestron thrust failure in cruise & run-on landing",
@@ -152,6 +152,10 @@
     "Low Density Altitude (-802 ft) hover and engine performance",
     "Retreating blade stall aerodynamics & recovery",
     "Leeward mechanical turbulence & LZ wind assessment",
-    "Dual ignition (Magneto vs. Plasma) & electrical failure"
+    "Dual ignition (Magneto vs. Plasma) & electrical failure",
+    "Vortex Ring State (VRS) Vuichard recovery (clockwise rotor)",
+    "Power-off NR control in autorotation turns",
+    "EASA VFR day helicopter fuel reserve requirements",
+    "Low-level wind shear (decreasing headwind) on approach"
   ]
 }
