@@ -154,20 +154,24 @@
     {
       "topic": "Week 4: Systems, Emergencies, Rotor Mechanics & Weak-Spot Drill",
       "score": "8/10"
+    },
+    {
+      "topic": "Cabri G2 Sec 1/7 (EPM, BARC, Cabin), Aero & EHLE Ops",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Low Density Altitude (-802 ft) hover and engine performance",
     "Retreating blade stall aerodynamics & recovery",
     "Leeward mechanical turbulence & LZ wind assessment",
     "Dual ignition (Magneto vs. Plasma) & electrical failure",
     "Vortex Ring State (VRS) Vuichard recovery (clockwise rotor)",
-    "Power-off NR control in autorotation turns",
     "EASA VFR day helicopter fuel reserve requirements",
     "Low-level wind shear (decreasing headwind) on approach",
     "Cabri G2 Spheriflex rotor head & low-G flight hazards",
     "Hover engine failure yaw reaction & cushion",
     "Engine start induction fire procedure",
-    "Tailwind hover weathercock stability & power demand"
+    "Tailwind hover weathercock stability & power demand",
+    "Cabri G2 BARC vs EPM & BACKUP mode",
+    "Power-off NR control in autorotation turns"
   ]
 }
