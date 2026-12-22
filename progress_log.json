@@ -142,10 +142,13 @@
     {
       "topic": "Week 4: Advanced Emergencies, Aerodynamics & X-Country Ops (10 Questions)",
       "score": "6/10"
+    },
+    {
+      "topic": "Week 4: Advanced Systems, Aerodynamics, Live-METAR Ops & Weak-Spot Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Autorotation flare & touchdown cushion",
     "Hover engine failure yaw reaction & cushion",
     "Fenestron thrust failure in cruise & run-on landing",
     "Dynamic rollover mechanics & collective reduction recovery",
@@ -156,6 +159,7 @@
     "Vortex Ring State (VRS) Vuichard recovery (clockwise rotor)",
     "Power-off NR control in autorotation turns",
     "EASA VFR day helicopter fuel reserve requirements",
-    "Low-level wind shear (decreasing headwind) on approach"
+    "Low-level wind shear (decreasing headwind) on approach",
+    "Cabri G2 Spheriflex rotor head & low-G flight hazards"
   ]
 }
