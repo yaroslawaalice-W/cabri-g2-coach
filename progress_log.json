@@ -150,11 +150,13 @@
     {
       "topic": "Week 4: Systems, Emergencies, Aerodynamics & Weak-Spot Drill (10 Questions)",
       "score": "0/1"
+    },
+    {
+      "topic": "Week 4: Systems, Emergencies, Rotor Mechanics & Weak-Spot Drill",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Fenestron thrust failure in cruise & run-on landing",
-    "Dynamic rollover mechanics & collective reduction recovery",
     "Low Density Altitude (-802 ft) hover and engine performance",
     "Retreating blade stall aerodynamics & recovery",
     "Leeward mechanical turbulence & LZ wind assessment",
@@ -164,6 +166,8 @@
     "EASA VFR day helicopter fuel reserve requirements",
     "Low-level wind shear (decreasing headwind) on approach",
     "Cabri G2 Spheriflex rotor head & low-G flight hazards",
-    "Hover engine failure yaw reaction & cushion"
+    "Hover engine failure yaw reaction & cushion",
+    "Engine start induction fire procedure",
+    "Tailwind hover weathercock stability & power demand"
   ]
 }
