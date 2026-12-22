@@ -146,10 +146,13 @@
     {
       "topic": "Week 4: Advanced Systems, Aerodynamics, Live-METAR Ops & Weak-Spot Drill",
       "score": "9/10"
+    },
+    {
+      "topic": "Week 4: Systems, Emergencies, Aerodynamics & Weak-Spot Drill (10 Questions)",
+      "score": "0/1"
     }
   ],
   "weak_spots_to_drill": [
-    "Hover engine failure yaw reaction & cushion",
     "Fenestron thrust failure in cruise & run-on landing",
     "Dynamic rollover mechanics & collective reduction recovery",
     "Low Density Altitude (-802 ft) hover and engine performance",
@@ -160,6 +163,7 @@
     "Power-off NR control in autorotation turns",
     "EASA VFR day helicopter fuel reserve requirements",
     "Low-level wind shear (decreasing headwind) on approach",
-    "Cabri G2 Spheriflex rotor head & low-G flight hazards"
+    "Cabri G2 Spheriflex rotor head & low-G flight hazards",
+    "Hover engine failure yaw reaction & cushion"
   ]
 }
