@@ -166,6 +166,10 @@
     {
       "topic": "Cabri G2 Sec 1/7 (BARC, EPM, Fuel), Aero Physics & Weak-Spot Drill",
       "score": "9/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero Physics) + EHLE & Weak-Spot Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -179,7 +183,7 @@
     "POH Sec 7 cabin heater & engine fire",
     "POH Sec 7 BARC fuel & NR thresholds",
     "Low-level wind shear (decreasing headwind) on approach",
-    "EASA VFR day helicopter fuel reserve requirements",
-    "POH Sec 1 fuel specs & 5-min rating"
+    "POH Sec 1 fuel specs & 5-min rating",
+    "EASA VFR day helicopter fuel reserve requirements"
   ]
 }
