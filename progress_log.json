@@ -191,7 +191,6 @@
   ],
   "weak_spots_to_drill": [
     "Power-off NR control in autorotation turns",
-    "POH Sec 7 EPM hot start & start arrow",
     "POH Sec 7 cabin heater & engine fire",
     "POH Sec 7 BARC fuel & NR thresholds",
     "Low-level wind shear (decreasing headwind) on approach",
@@ -201,6 +200,7 @@
     "POH Sec 7 BARC reset & flying mode",
     "VRS downwind airspeed vs groundspeed physics",
     "CW rotor Fenestron failure in hover",
-    "Cabri G2 BARC vs EPM & BACKUP mode"
+    "Cabri G2 BARC vs EPM & BACKUP mode",
+    "POH Sec 7 EPM hot start & start arrow"
   ]
 }
