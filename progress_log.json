@@ -182,10 +182,13 @@
     {
       "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero Physics) + EHLE & Emergency Drill",
       "score": "9/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 EPM, BARC, Induction & VRS/Aero) + EHLE & Weak-Spot Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Cabri G2 BARC vs EPM & BACKUP mode",
     "Power-off NR control in autorotation turns",
     "POH Sec 7 EPM hot start & start arrow",
     "POH Sec 7 cabin heater & engine fire",
@@ -196,6 +199,7 @@
     "POH Sec 7 cabin equipment & controls",
     "POH Sec 7 BARC reset & flying mode",
     "VRS downwind airspeed vs groundspeed physics",
-    "CW rotor Fenestron failure in hover"
+    "CW rotor Fenestron failure in hover",
+    "Cabri G2 BARC vs EPM & BACKUP mode"
   ]
 }
