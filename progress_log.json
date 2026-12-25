@@ -200,10 +200,13 @@
     {
       "topic": "Cabri G2 Priority (POH Sec 1/7 & Track 1 Aero) + EHLE & Weak-Spot Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 & Track 2 Aero) + EHLE & Weak-Spot Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "EASA VFR day helicopter fuel reserve requirements",
     "POH Sec 7 cabin equipment & controls",
     "POH Sec 7 BARC reset & flying mode",
     "VRS downwind airspeed vs groundspeed physics",
@@ -214,6 +217,7 @@
     "POH Sec 1 dimensions & clearances",
     "POH Sec 1 powerplant & ignition",
     "Aero: AoA, induced & profile drag",
-    "POH Sec 7 direct-battery & breakers"
+    "POH Sec 7 direct-battery & breakers",
+    "POH Sec 7 rotor brake & clutch interlock"
   ]
 }
