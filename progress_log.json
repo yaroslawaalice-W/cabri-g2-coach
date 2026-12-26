@@ -228,11 +228,13 @@
     {
       "topic": "Cabri G2 Priority (Sec 1/7 Track 2 & Aero) + EHLE & Weak-Spot Drill",
       "score": "9/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (Sec 1/7 Track 2 & Aero) + EHLE & Weak-Spot Drill",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Aero: AoA, induced & profile drag",
-    "POH Sec 7 direct-battery & breakers",
     "POH Sec 7 rotor brake & clutch interlock",
     "EHLE RWY 23 circuit direction & altitude",
     "POH Sec 7 rotor inertia & cyclic trim",
@@ -242,6 +244,8 @@
     "EHLE / Altimetry: High-to-Low pressure error",
     "Aero: Density Altitude, TAS & Approach Groundspeed",
     "PPL(H) Emergency: Hover Tail Rotor Thrust Loss (CW Rotor)",
-    "EHLE Live METAR Interpretation & Circuit Ops"
+    "EHLE Live METAR Interpretation & Circuit Ops",
+    "POH Sec 7: Luggage Weight Limit",
+    "PPL(H) Emergency: Autorotation & CW Pedal"
   ]
 }
