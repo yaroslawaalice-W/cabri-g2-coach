@@ -211,7 +211,6 @@
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 7 BARC reset & flying mode",
     "VRS downwind airspeed vs groundspeed physics",
     "CW rotor Fenestron failure in hover",
     "Cabri G2 BARC vs EPM & BACKUP mode",
@@ -222,6 +221,7 @@
     "Aero: AoA, induced & profile drag",
     "POH Sec 7 direct-battery & breakers",
     "POH Sec 7 rotor brake & clutch interlock",
-    "EHLE RWY 23 circuit direction & altitude"
+    "EHLE RWY 23 circuit direction & altitude",
+    "POH Sec 7 rotor inertia & cyclic trim"
   ]
 }
