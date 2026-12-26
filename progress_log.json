@@ -216,12 +216,13 @@
     {
       "topic": "Cabri G2 Priority (POH Sec 1/7 Track 2 & Aero) + Weak-Spot & EHLE Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 Track 2 & Aero) + EHLE & Weak-Spot Drill",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "VRS downwind airspeed vs groundspeed physics",
-    "CW rotor Fenestron failure in hover",
-    "Cabri G2 BARC vs EPM & BACKUP mode",
     "POH Sec 7 direct-battery circuits & Plasma breaker",
     "POH Sec 1 dimensions & clearances",
     "POH Sec 1 powerplant & ignition",
@@ -230,6 +231,9 @@
     "POH Sec 7 rotor brake & clutch interlock",
     "EHLE RWY 23 circuit direction & altitude",
     "POH Sec 7 rotor inertia & cyclic trim",
-    "POH Sec 7 EPM hot start & start arrow"
+    "POH Sec 7 EPM hot start & start arrow",
+    "Aero & Sec 7: Coriolis effect & lead-lag dampers",
+    "POH Sec 1 nominal main rotor RPM",
+    "EHLE / Altimetry: High-to-Low pressure error"
   ]
 }
