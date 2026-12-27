@@ -240,10 +240,13 @@
     {
       "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero) + EHLE & PPL(H) Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero) + EHLE & PPL(H) Drill",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 7 rotor inertia & cyclic trim",
     "POH Sec 7 EPM hot start & start arrow",
     "Aero & Sec 7: Coriolis effect & lead-lag dampers",
     "POH Sec 1 nominal main rotor RPM",
@@ -253,7 +256,8 @@
     "POH Sec 7: Luggage Weight Limit",
     "PPL(H) Emergency: Autorotation & CW Pedal",
     "POH Sec 1: Total Fuel Capacity",
+    "EHLE Live METAR Interpretation & Circuit Ops",
     "POH Sec 7: Governor (GOV) Operation",
-    "EHLE Live METAR Interpretation & Circuit Ops"
+    "PPL(H) Air Law: SERA Right-of-Way"
   ]
 }
