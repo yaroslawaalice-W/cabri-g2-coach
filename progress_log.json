@@ -248,6 +248,10 @@
     {
       "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero) + EHLE & Spaced-Rep Drill",
       "score": "6/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero) + EHLE & Spaced-Rep Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -261,7 +265,7 @@
     "PPL(H) Air Law: SERA Right-of-Way",
     "POH Sec 1: Powerplant Continuous Rating",
     "Aero & Sec 7: Coriolis effect & lead-lag dampers",
-    "EHLE / Altimetry: High-to-Low pressure error",
-    "PPL(H) RT: Mandatory ATC Readback Items"
+    "PPL(H) RT: Mandatory ATC Readback Items",
+    "EHLE / Altimetry: High-to-Low pressure error"
   ]
 }
