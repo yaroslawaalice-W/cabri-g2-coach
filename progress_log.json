@@ -255,9 +255,6 @@
     }
   ],
   "weak_spots_to_drill": [
-    "Aero: Density Altitude, TAS & Approach Groundspeed",
-    "PPL(H) Emergency: Hover Tail Rotor Thrust Loss (CW Rotor)",
-    "POH Sec 7: Luggage Weight Limit",
     "PPL(H) Emergency: Autorotation & CW Pedal",
     "POH Sec 1: Total Fuel Capacity",
     "EHLE Live METAR Interpretation & Circuit Ops",
@@ -266,6 +263,9 @@
     "POH Sec 1: Powerplant Continuous Rating",
     "Aero & Sec 7: Coriolis effect & lead-lag dampers",
     "PPL(H) RT: Mandatory ATC Readback Items",
-    "EHLE / Altimetry: High-to-Low pressure error"
+    "EHLE / Altimetry: High-to-Low pressure error",
+    "Aero: Coning Angle & Centrifugal Force Physics",
+    "POH Sec 7: Poly-V Belt Clutching & Non-Return Valve",
+    "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima"
   ]
 }
