@@ -259,7 +259,6 @@
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 1: Total Fuel Capacity",
     "EHLE Live METAR Interpretation & Circuit Ops",
     "POH Sec 7: Governor (GOV) Operation",
     "PPL(H) Air Law: SERA Right-of-Way",
@@ -270,6 +269,7 @@
     "Aero: Coning Angle & Centrifugal Force Physics",
     "POH Sec 7: Poly-V Belt Clutching & Non-Return Valve",
     "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
-    "PPL(H) RT & Procedures: Emergency Transponder Codes"
+    "PPL(H) RT & Procedures: Emergency Transponder Codes",
+    "POH Sec 1: MTOW limitation"
   ]
 }
