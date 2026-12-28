@@ -260,12 +260,14 @@
     {
       "topic": "Cabri G2 Priority (POH Sec 1/7 & Track 2 Aero) + EHLE & Spaced-Rep Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "Cabri G2 Priority (POH Sec 1/7 & Aero) + EHLE & Spaced-Rep Drill",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
     "EHLE Live METAR Interpretation & Circuit Ops",
-    "POH Sec 7: Governor (GOV) Operation",
-    "PPL(H) Air Law: SERA Right-of-Way",
     "POH Sec 1: Powerplant Continuous Rating",
     "Aero & Sec 7: Coriolis effect & lead-lag dampers",
     "PPL(H) RT: Mandatory ATC Readback Items",
@@ -274,6 +276,8 @@
     "POH Sec 7: Poly-V Belt Clutching & Non-Return Valve",
     "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
     "PPL(H) RT & Procedures: Emergency Transponder Codes",
-    "POH Sec 1: MTOW limitation"
+    "POH Sec 1: MTOW limitation",
+    "POH Sec 7: Governor (GOV) Operation",
+    "PPL(H) Air Law: SERA Right-of-Way"
   ]
 }
