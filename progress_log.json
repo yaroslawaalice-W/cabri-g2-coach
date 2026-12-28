@@ -268,11 +268,13 @@
     {
       "topic": "TKI 1 Structure, Aerodynamics, TKI 4 Ops & Handling, Air Law + SRS",
       "score": "6/10"
+    },
+    {
+      "topic": "POH Sec 1/7, Structure, Aero, TKI 4 & Air Law",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "EHLE / Altimetry: High-to-Low pressure error",
-    "Aero: Coning Angle & Centrifugal Force Physics",
     "POH Sec 7: Poly-V Belt Clutching & Non-Return Valve",
     "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
     "PPL(H) RT & Procedures: Emergency Transponder Codes",
@@ -282,6 +284,8 @@
     "Aerodynamics: Pitch Angle vs Angle of Attack",
     "Air Law: EASA SERA Overtaking Rule",
     "TKI 4 Handling: >1 Month Storage Servicing",
-    "Air Law: EASA SERA Class G Helicopter VMC Minima"
+    "Air Law: EASA SERA Class G Helicopter VMC Minima",
+    "TKI 1 Equipment: Lighting & Door Access",
+    "Air Law: PPL(H) 90-Day Passenger Recency"
   ]
 }
