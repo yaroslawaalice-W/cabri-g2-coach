@@ -284,20 +284,24 @@
     {
       "topic": "TKI 1 Systems, Aero, TKI 5 Performance & Met",
       "score": "7/10"
+    },
+    {
+      "topic": "TKI 3 Transmission, Aero, TKI 4 Limits & Autos, HF, EASA Comms + SRS",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Aerodynamics: Pitch Angle vs Angle of Attack",
-    "Air Law: EASA SERA Overtaking Rule",
     "TKI 4 Handling: >1 Month Storage Servicing",
     "Air Law: EASA SERA Class G Helicopter VMC Minima",
-    "TKI 1 Equipment: Lighting & Door Access",
     "Air Law: PPL(H) 90-Day Passenger Recency",
     "TKI 4 Emergencies: MGB/TGB Chip & High Temp Warnings",
     "Meteorology: Warm Front Progression",
     "TKI 1/2 General: POH Approval Split & Conversions",
     "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
     "Aerodynamics: CW Rotor Torque Reaction",
-    "TKI 5 Performance: Max Range vs Max Endurance & Wind"
+    "TKI 5 Performance: Max Range vs Max Endurance & Wind",
+    "TKI 1 Equipment: Lighting & Door Access",
+    "Human Factors: Visual Scan & Empty-Field Myopia",
+    "TKI 3 Transmission: MGB, TGB & Tail Driveshaft Specs"
   ]
 }
