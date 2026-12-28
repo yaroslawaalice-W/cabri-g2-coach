@@ -272,13 +272,13 @@
     {
       "topic": "POH Sec 1/7, Structure, Aero, TKI 4 & Air Law",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 2 Fuel, Aerodynamics, Emergencies & Air Law",
+      "score": "6/10"
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 7: Poly-V Belt Clutching & Non-Return Valve",
-    "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
-    "PPL(H) RT & Procedures: Emergency Transponder Codes",
-    "POH Sec 1: MTOW limitation",
     "POH Sec 7: Governor (GOV) Operation",
     "PPL(H) Air Law: SERA Right-of-Way",
     "Aerodynamics: Pitch Angle vs Angle of Attack",
@@ -286,6 +286,10 @@
     "TKI 4 Handling: >1 Month Storage Servicing",
     "Air Law: EASA SERA Class G Helicopter VMC Minima",
     "TKI 1 Equipment: Lighting & Door Access",
-    "Air Law: PPL(H) 90-Day Passenger Recency"
+    "Air Law: PPL(H) 90-Day Passenger Recency",
+    "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
+    "TKI 4 Emergencies: MGB/TGB Chip & High Temp Warnings",
+    "Meteorology: Warm Front Progression",
+    "TKI 1/2 General: POH Approval Split & Conversions"
   ]
 }
