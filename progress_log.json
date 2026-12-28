@@ -304,10 +304,13 @@
     {
       "topic": "TKI 3 Transmission, Aero, TKI 4 Emergencies & Human Factors + SRS",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 3 Transmission, Aero, TKI 4/5 & HF + SRS",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Aerodynamics: CW Rotor Torque Reaction",
     "TKI 5 Performance: Max Range vs Max Endurance & Wind",
     "TKI 1 Equipment: Lighting & Door Access",
     "TKI 3 Transmission: MGB, TGB & Tail Driveshaft Specs",
@@ -318,6 +321,7 @@
     "PPL(H) Air Law: SERA Right-of-Way",
     "Navigation: Wind Triangle & Drift Correction",
     "TKI 3 Rotors: Fenestron Architecture & TGB Mount",
-    "TKI 4 Emergencies: Fenestron Failure in Cruise"
+    "TKI 4 Emergencies: Fenestron Failure in Cruise",
+    "Navigation: Wind Triangle & Drift"
   ]
 }
