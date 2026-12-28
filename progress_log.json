@@ -312,6 +312,10 @@
     {
       "topic": "TKI 2 Electrical, Aerodynamics, TKI 4 Ops & Handling, Navigation + SRS",
       "score": "5/10"
+    },
+    {
+      "topic": "TKI 1 Systems, Aerodynamics, TKI 5 W&B, Air Law + SRS",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -324,8 +328,8 @@
     "Navigation: Wind Triangle & Drift",
     "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
     "TKI 1/2 General: POH Approval Split & Conversions",
-    "Navigation: True, Magnetic & Compass Headings",
     "TKI 2 Electrical: Cabin Circuit Breaker Panel Layout",
-    "Navigation: VFR Mental Math & 1-in-60 Rule"
+    "Navigation: VFR Mental Math & 1-in-60 Rule",
+    "Navigation: True, Magnetic & Compass Headings"
   ]
 }
