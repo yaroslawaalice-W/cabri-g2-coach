@@ -280,20 +280,24 @@
     {
       "topic": "TKI 2 Fuel, Aerodynamics, TKI 5 W&B, Met & Nav",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 1 Systems, Aero, TKI 5 Performance & Met",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 7: Governor (GOV) Operation",
-    "PPL(H) Air Law: SERA Right-of-Way",
     "Aerodynamics: Pitch Angle vs Angle of Attack",
     "Air Law: EASA SERA Overtaking Rule",
     "TKI 4 Handling: >1 Month Storage Servicing",
     "Air Law: EASA SERA Class G Helicopter VMC Minima",
     "TKI 1 Equipment: Lighting & Door Access",
     "Air Law: PPL(H) 90-Day Passenger Recency",
-    "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
     "TKI 4 Emergencies: MGB/TGB Chip & High Temp Warnings",
     "Meteorology: Warm Front Progression",
-    "TKI 1/2 General: POH Approval Split & Conversions"
+    "TKI 1/2 General: POH Approval Split & Conversions",
+    "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
+    "Aerodynamics: CW Rotor Torque Reaction",
+    "TKI 5 Performance: Max Range vs Max Endurance & Wind"
   ]
 }
