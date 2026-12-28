@@ -296,12 +296,13 @@
     {
       "topic": "TKI 1 Structure & Equip, Aero, TKI 5 Perf & Air Law + SRS",
       "score": "10/10"
+    },
+    {
+      "topic": "TKI 3 Rotors, Aerodynamics, TKI 4 Limits & Autos, Nav + SRS",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Air Law: PPL(H) 90-Day Passenger Recency",
-    "TKI 4 Emergencies: MGB/TGB Chip & High Temp Warnings",
-    "Meteorology: Warm Front Progression",
     "PPL(H) Air Law: EASA SERA Class D CTR VMC Minima",
     "Aerodynamics: CW Rotor Torque Reaction",
     "TKI 5 Performance: Max Range vs Max Endurance & Wind",
@@ -310,6 +311,9 @@
     "TKI 1/2 General: POH Approval Split & Conversions",
     "Human Factors: Visual Scan & Empty-Field Myopia",
     "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
-    "TKI 2 Electrical: Battery Shelter Breakers"
+    "TKI 2 Electrical: Battery Shelter Breakers",
+    "PPL(H) Air Law: SERA Right-of-Way",
+    "Navigation: Wind Triangle & Drift Correction",
+    "TKI 3 Rotors: Fenestron Architecture & TGB Mount"
   ]
 }
