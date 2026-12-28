@@ -308,20 +308,24 @@
     {
       "topic": "TKI 3 Transmission, Aero, TKI 4/5 & HF + SRS",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 2 Electrical, Aerodynamics, TKI 4 Ops & Handling, Navigation + SRS",
+      "score": "5/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 5 Performance: Max Range vs Max Endurance & Wind",
-    "TKI 1 Equipment: Lighting & Door Access",
-    "TKI 3 Transmission: MGB, TGB & Tail Driveshaft Specs",
-    "TKI 1/2 General: POH Approval Split & Conversions",
     "Human Factors: Visual Scan & Empty-Field Myopia",
-    "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
     "TKI 2 Electrical: Battery Shelter Breakers",
     "PPL(H) Air Law: SERA Right-of-Way",
     "Navigation: Wind Triangle & Drift Correction",
     "TKI 3 Rotors: Fenestron Architecture & TGB Mount",
     "TKI 4 Emergencies: Fenestron Failure in Cruise",
-    "Navigation: Wind Triangle & Drift"
+    "Navigation: Wind Triangle & Drift",
+    "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
+    "TKI 1/2 General: POH Approval Split & Conversions",
+    "Navigation: True, Magnetic & Compass Headings",
+    "TKI 2 Electrical: Cabin Circuit Breaker Panel Layout",
+    "Navigation: VFR Mental Math & 1-in-60 Rule"
   ]
 }
