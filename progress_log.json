@@ -360,12 +360,14 @@
     {
       "topic": "TKI 1 Structure & Equipment, Aerodynamics, TKI 4 Emergencies, Air Law & Comms + SRS",
       "score": "10/10"
+    },
+    {
+      "topic": "TKI 3 Rotors, Aerodynamics, TKI 5 EPM/BARC & Navigation",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Navigation: True, Magnetic & Compass Headings",
     "TKI 5 BARC: NR Warning Thresholds",
-    "TKI 3 Rotors: Articulation & Damper Hardware",
     "Navigation: Wind Triangle & Crosswind Drift",
     "TKI 3 Rotors: Fenestron Specs & Architecture",
     "Air Law: EASA VFR Min Heights & Semi-Circular Levels",
@@ -374,6 +376,8 @@
     "TKI 4 Handling: Refueling Static Bonding",
     "EASA Comms: VFR Radio Failure (7600)",
     "TKI 1 Equipment: Pitot-Static Blockage Symptoms",
-    "EHLE & Ops: Tower Frequency & RWY 05 Circuit"
+    "EHLE & Ops: Tower Frequency & RWY 05 Circuit",
+    "TKI 3 Rotors: Articulation & Damper Hardware",
+    "Navigation: Crosswind Component & Crabbing"
   ]
 }
