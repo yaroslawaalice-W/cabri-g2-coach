@@ -324,6 +324,10 @@
     {
       "topic": "TKI 3 Transmission, Aerodynamics, TKI 4 & Human Factors + SRS",
       "score": "10/10"
+    },
+    {
+      "topic": "TKI 3 Controls, Aero, TKI 4/5 & Comms + SRS",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -335,9 +339,9 @@
     "TKI 1/2 General: POH Approval Split & Conversions",
     "TKI 2 Electrical: Cabin Circuit Breaker Panel Layout",
     "Navigation: VFR Mental Math & 1-in-60 Rule",
-    "Navigation: True, Magnetic & Compass Headings",
     "POH Sec 7: Governor (GOV) Operation",
     "TKI 5 EPM: Flight Time Timers & Log",
+    "Navigation: True, Magnetic & Compass Headings",
     "TKI 5 BARC: NR Warning Thresholds"
   ]
 }
