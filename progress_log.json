@@ -352,12 +352,13 @@
     {
       "topic": "TKI 1 Structure, Aerodynamics, TKI 4 Ops & Handling, Air Law + SRS",
       "score": "7/10"
+    },
+    {
+      "topic": "TKI 1 Structure & Equipment, Aero, TKI 4 Limits & Autos, Comms & EHLE + SRS",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Navigation: TSD & 1-in-60 Rule",
-    "Meteorology: EASA METAR & TAF Decoding",
-    "Air Law: EASA Right-of-Way Rules",
     "Navigation: True, Magnetic & Compass Headings",
     "TKI 5 BARC: NR Warning Thresholds",
     "TKI 3 Rotors: Articulation & Damper Hardware",
@@ -366,6 +367,9 @@
     "Air Law: EASA VFR Min Heights & Semi-Circular Levels",
     "TKI 1 Structure: Cabri G2 External Dimensions",
     "Human Factors: Outside Visual Scan & Empty-Field Myopia",
-    "TKI 4 Handling: Refueling Static Bonding"
+    "TKI 4 Handling: Refueling Static Bonding",
+    "EASA Comms: VFR Radio Failure (7600)",
+    "TKI 1 Equipment: Pitot-Static Blockage Symptoms",
+    "EHLE & Ops: Tower Frequency & RWY 05 Circuit"
   ]
 }
