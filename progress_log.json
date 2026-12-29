@@ -348,12 +348,13 @@
     {
       "topic": "TKI 1 Engine, Aerodynamics, TKI 2 Electrical, TKI 4/5 & Air Law + SRS",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 1 Structure, Aerodynamics, TKI 4 Ops & Handling, Air Law + SRS",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 7: Governor (GOV) Operation",
-    "TKI 5 EPM: Flight Time Timers & Log",
-    "POH Sec 1 powerplant & ignition",
     "Navigation: TSD & 1-in-60 Rule",
     "Meteorology: EASA METAR & TAF Decoding",
     "Air Law: EASA Right-of-Way Rules",
@@ -362,6 +363,9 @@
     "TKI 3 Rotors: Articulation & Damper Hardware",
     "Navigation: Wind Triangle & Crosswind Drift",
     "TKI 3 Rotors: Fenestron Specs & Architecture",
-    "Air Law: EASA VFR Min Heights & Semi-Circular Levels"
+    "Air Law: EASA VFR Min Heights & Semi-Circular Levels",
+    "TKI 1 Structure: Cabri G2 External Dimensions",
+    "Human Factors: Outside Visual Scan & Empty-Field Myopia",
+    "TKI 4 Handling: Refueling Static Bonding"
   ]
 }
