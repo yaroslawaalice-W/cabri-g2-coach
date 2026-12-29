@@ -332,10 +332,13 @@
     {
       "topic": "TKI 2 Fuel, Aerodynamics, TKI 4/5 & Met/Nav",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 2 Electrical, Aerodynamics, TKI 4/5 & Met",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 4 Emergencies: Fenestron Failure in Cruise",
     "Navigation: Wind Triangle & Drift",
     "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
     "TKI 1/2 General: POH Approval Split & Conversions",
@@ -346,6 +349,7 @@
     "Navigation: True, Magnetic & Compass Headings",
     "TKI 5 BARC: NR Warning Thresholds",
     "POH Sec 1 powerplant & ignition",
-    "Navigation: TSD & 1-in-60 Rule"
+    "Navigation: TSD & 1-in-60 Rule",
+    "Meteorology: EASA METAR & TAF Decoding"
   ]
 }
