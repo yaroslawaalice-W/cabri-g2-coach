@@ -340,20 +340,24 @@
     {
       "topic": "TKI 1 Structure & Equip, Aero, TKI 4 Ops & Handling, Air Law + SRS",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 3 Rotors, Aerodynamics, TKI 4/5 & Navigation + SRS",
+      "score": "5/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
-    "TKI 1/2 General: POH Approval Split & Conversions",
-    "TKI 2 Electrical: Cabin Circuit Breaker Panel Layout",
     "Navigation: VFR Mental Math & 1-in-60 Rule",
     "POH Sec 7: Governor (GOV) Operation",
     "TKI 5 EPM: Flight Time Timers & Log",
-    "Navigation: True, Magnetic & Compass Headings",
-    "TKI 5 BARC: NR Warning Thresholds",
     "POH Sec 1 powerplant & ignition",
     "Navigation: TSD & 1-in-60 Rule",
     "Meteorology: EASA METAR & TAF Decoding",
-    "Air Law: EASA Right-of-Way Rules"
+    "Air Law: EASA Right-of-Way Rules",
+    "Navigation: True, Magnetic & Compass Headings",
+    "TKI 5 BARC: NR Warning Thresholds",
+    "TKI 3 Rotors: Articulation & Damper Hardware",
+    "Navigation: Wind Triangle & Crosswind Drift",
+    "TKI 3 Rotors: Fenestron Specs & Architecture"
   ]
 }
