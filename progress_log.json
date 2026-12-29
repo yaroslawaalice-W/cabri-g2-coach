@@ -344,10 +344,13 @@
     {
       "topic": "TKI 3 Rotors, Aerodynamics, TKI 4/5 & Navigation + SRS",
       "score": "5/10"
+    },
+    {
+      "topic": "TKI 1 Engine, Aerodynamics, TKI 2 Electrical, TKI 4/5 & Air Law + SRS",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Navigation: VFR Mental Math & 1-in-60 Rule",
     "POH Sec 7: Governor (GOV) Operation",
     "TKI 5 EPM: Flight Time Timers & Log",
     "POH Sec 1 powerplant & ignition",
@@ -358,6 +361,7 @@
     "TKI 5 BARC: NR Warning Thresholds",
     "TKI 3 Rotors: Articulation & Damper Hardware",
     "Navigation: Wind Triangle & Crosswind Drift",
-    "TKI 3 Rotors: Fenestron Specs & Architecture"
+    "TKI 3 Rotors: Fenestron Specs & Architecture",
+    "Air Law: EASA VFR Min Heights & Semi-Circular Levels"
   ]
 }
