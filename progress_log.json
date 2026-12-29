@@ -336,10 +336,13 @@
     {
       "topic": "TKI 2 Electrical, Aerodynamics, TKI 4/5 & Met",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 1 Structure & Equip, Aero, TKI 4 Ops & Handling, Air Law + SRS",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Navigation: Wind Triangle & Drift",
     "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
     "TKI 1/2 General: POH Approval Split & Conversions",
     "TKI 2 Electrical: Cabin Circuit Breaker Panel Layout",
@@ -350,6 +353,7 @@
     "TKI 5 BARC: NR Warning Thresholds",
     "POH Sec 1 powerplant & ignition",
     "Navigation: TSD & 1-in-60 Rule",
-    "Meteorology: EASA METAR & TAF Decoding"
+    "Meteorology: EASA METAR & TAF Decoding",
+    "Air Law: EASA Right-of-Way Rules"
   ]
 }
