@@ -328,11 +328,13 @@
     {
       "topic": "TKI 3 Controls, Aero, TKI 4/5 & Comms + SRS",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 2 Fuel, Aerodynamics, TKI 4/5 & Met/Nav",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Navigation: Wind Triangle & Drift Correction",
-    "TKI 3 Rotors: Fenestron Architecture & TGB Mount",
     "TKI 4 Emergencies: Fenestron Failure in Cruise",
     "Navigation: Wind Triangle & Drift",
     "Air Law: EASA VFR Minimum Heights & Semi-Circular Levels",
@@ -342,6 +344,8 @@
     "POH Sec 7: Governor (GOV) Operation",
     "TKI 5 EPM: Flight Time Timers & Log",
     "Navigation: True, Magnetic & Compass Headings",
-    "TKI 5 BARC: NR Warning Thresholds"
+    "TKI 5 BARC: NR Warning Thresholds",
+    "POH Sec 1 powerplant & ignition",
+    "Navigation: TSD & 1-in-60 Rule"
   ]
 }
