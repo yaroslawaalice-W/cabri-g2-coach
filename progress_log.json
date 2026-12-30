@@ -383,11 +383,13 @@
     {
       "topic": "TKI 1 Engine & Equipment, Aero, TKI 5 Performance, Comms & EHLE",
       "score": "6/10"
+    },
+    {
+      "topic": "TKI 1 Engine, TKI 2 Electrical, Aero, TKI 4 & Air Law",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "EASA Comms: VFR Radio Failure (7600)",
-    "EHLE & Ops: Tower Frequency & RWY 05 Circuit",
     "TKI 3 Rotors: Articulation & Damper Hardware",
     "Navigation: Crosswind Component & Crabbing",
     "TKI 1 Structure: Cabri G2 Clearances & Heights",
@@ -397,6 +399,8 @@
     "TKI 1 Equipment: Cabin Heating & Defogging",
     "EASA Comms: PAN-PAN, MAYDAY & 7600",
     "TKI 5 Performance: IAS, CAS & TAS Conversions",
-    "EHLE & Ops: RWY 05 Circuit & Frequencies"
+    "EHLE & Ops: RWY 05 Circuit & Frequencies",
+    "TKI 1/2 General: POH Approval Split & Conversions",
+    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima"
   ]
 }
