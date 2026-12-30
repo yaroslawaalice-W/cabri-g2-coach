@@ -379,13 +379,13 @@
     {
       "topic": "TKI 1 Structure & Equip, Aero, TKI 4/5, HF & EASA Comms",
       "score": "7/10"
+    },
+    {
+      "topic": "TKI 1 Engine & Equipment, Aero, TKI 5 Performance, Comms & EHLE",
+      "score": "6/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Air Law: EASA VFR Min Heights & Semi-Circular Levels",
-    "TKI 1 Structure: Cabri G2 External Dimensions",
-    "Human Factors: Outside Visual Scan & Empty-Field Myopia",
-    "TKI 4 Handling: Refueling Static Bonding",
     "EASA Comms: VFR Radio Failure (7600)",
     "EHLE & Ops: Tower Frequency & RWY 05 Circuit",
     "TKI 3 Rotors: Articulation & Damper Hardware",
@@ -393,6 +393,10 @@
     "TKI 1 Structure: Cabri G2 Clearances & Heights",
     "POH Sec 1: MTOW limitation",
     "Human Factors: IMSAFE & Workload Management",
-    "TKI 1 Equipment: Pitot-Static Blockage Symptoms"
+    "TKI 1 Equipment: Pitot-Static Blockage Symptoms",
+    "TKI 1 Equipment: Cabin Heating & Defogging",
+    "EASA Comms: PAN-PAN, MAYDAY & 7600",
+    "TKI 5 Performance: IAS, CAS & TAS Conversions",
+    "EHLE & Ops: RWY 05 Circuit & Frequencies"
   ]
 }
