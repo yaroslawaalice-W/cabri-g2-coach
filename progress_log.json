@@ -375,20 +375,24 @@
     {
       "topic": "TKI 1 Structure, Aerodynamics, TKI 4 Emergencies & Human Factors",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 1 Structure & Equip, Aero, TKI 4/5, HF & EASA Comms",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Navigation: Wind Triangle & Crosswind Drift",
-    "TKI 3 Rotors: Fenestron Specs & Architecture",
     "Air Law: EASA VFR Min Heights & Semi-Circular Levels",
     "TKI 1 Structure: Cabri G2 External Dimensions",
     "Human Factors: Outside Visual Scan & Empty-Field Myopia",
     "TKI 4 Handling: Refueling Static Bonding",
     "EASA Comms: VFR Radio Failure (7600)",
-    "TKI 1 Equipment: Pitot-Static Blockage Symptoms",
     "EHLE & Ops: Tower Frequency & RWY 05 Circuit",
     "TKI 3 Rotors: Articulation & Damper Hardware",
     "Navigation: Crosswind Component & Crabbing",
-    "TKI 1 Structure: Cabri G2 Clearances & Heights"
+    "TKI 1 Structure: Cabri G2 Clearances & Heights",
+    "POH Sec 1: MTOW limitation",
+    "Human Factors: IMSAFE & Workload Management",
+    "TKI 1 Equipment: Pitot-Static Blockage Symptoms"
   ]
 }
