@@ -391,10 +391,13 @@
     {
       "topic": "TKI 2 Electrical, Aerodynamics, TKI 4/5 & Air Law + SRS",
       "score": "8/10"
+    },
+    {
+      "topic": "Week 3: Steep Approaches, Quick Stops, Confined Areas & Weak-Spot Drill",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 1 Structure: Cabri G2 Clearances & Heights",
     "POH Sec 1: MTOW limitation",
     "Human Factors: IMSAFE & Workload Management",
     "TKI 1 Equipment: Pitot-Static Blockage Symptoms",
@@ -405,6 +408,7 @@
     "TKI 1/2 General: POH Approval Split & Conversions",
     "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
     "Aerodynamics: Coriolis Effect & Lead-Lag Dampers",
-    "Air Law: VFR Minimum Heights & Semi-Circular Levels"
+    "Air Law: VFR Minimum Heights & Semi-Circular Levels",
+    "Approach glide path (collective) & short-final ETL recovery"
   ]
 }
