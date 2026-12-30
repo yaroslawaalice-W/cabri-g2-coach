@@ -387,11 +387,13 @@
     {
       "topic": "TKI 1 Engine, TKI 2 Electrical, Aero, TKI 4 & Air Law",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 2 Electrical, Aerodynamics, TKI 4/5 & Air Law + SRS",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 3 Rotors: Articulation & Damper Hardware",
-    "Navigation: Crosswind Component & Crabbing",
     "TKI 1 Structure: Cabri G2 Clearances & Heights",
     "POH Sec 1: MTOW limitation",
     "Human Factors: IMSAFE & Workload Management",
@@ -401,6 +403,8 @@
     "TKI 5 Performance: IAS, CAS & TAS Conversions",
     "EHLE & Ops: RWY 05 Circuit & Frequencies",
     "TKI 1/2 General: POH Approval Split & Conversions",
-    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima"
+    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
+    "Aerodynamics: Coriolis Effect & Lead-Lag Dampers",
+    "Air Law: VFR Minimum Heights & Semi-Circular Levels"
   ]
 }
