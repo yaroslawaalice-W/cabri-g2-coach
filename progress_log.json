@@ -399,20 +399,24 @@
     {
       "topic": "Week 3: Steep Approaches, Quick Stops, Confined Areas & Weak-Spot Drill",
       "score": "10/10"
+    },
+    {
+      "topic": "TKI 2 Fuel, Aerodynamics, TKI 5 W&B, Air Law & Met",
+      "score": "5/10"
     }
   ],
   "weak_spots_to_drill": [
-    "POH Sec 1: MTOW limitation",
-    "Human Factors: IMSAFE & Workload Management",
-    "TKI 1 Equipment: Pitot-Static Blockage Symptoms",
-    "TKI 1 Equipment: Cabin Heating & Defogging",
-    "EASA Comms: PAN-PAN, MAYDAY & 7600",
     "TKI 5 Performance: IAS, CAS & TAS Conversions",
     "EHLE & Ops: RWY 05 Circuit & Frequencies",
     "TKI 1/2 General: POH Approval Split & Conversions",
     "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
     "Aerodynamics: Coriolis Effect & Lead-Lag Dampers",
     "Air Law: VFR Minimum Heights & Semi-Circular Levels",
-    "Approach glide path (collective) & short-final ETL recovery"
+    "Approach glide path (collective) & short-final ETL recovery",
+    "Aerodynamics: Pitch Angle vs Angle of Attack",
+    "TKI 5 W&B: Fwd vs Aft CG Symptoms",
+    "TKI 2 Fuel: Pumps & Gascolator Drain",
+    "TKI 5 W&B: AVGAS Mass & Usable Fuel",
+    "Meteorology: EASA METAR/TAF Decoding"
   ]
 }
