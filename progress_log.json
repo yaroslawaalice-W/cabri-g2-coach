@@ -411,11 +411,13 @@
     {
       "topic": "TKI 3 Rotors, Aerodynamics, TKI 4 Limitations & Emergencies, Meteorology",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 1 Engine, TKI 2 Electrical, Aerodynamics, TKI 5 W&B & Air Law",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Air Law: VFR Minimum Heights & Semi-Circular Levels",
-    "Approach glide path (collective) & short-final ETL recovery",
     "Aerodynamics: Pitch Angle vs Angle of Attack",
     "TKI 5 W&B: Fwd vs Aft CG Symptoms",
     "TKI 2 Fuel: Pumps & Gascolator Drain",
@@ -425,6 +427,8 @@
     "TKI 5 Performance: Max Endurance vs Max Range",
     "TKI 1 Equipment: Doors, Luggage & Lighting",
     "TKI 3 Rotors: Articulation & Droop-Stop Ring",
-    "Meteorology: Warm Front Characteristics"
+    "Meteorology: Warm Front Characteristics",
+    "TKI 5 W&B: AVGAS Density & Usable Fuel Mass",
+    "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits"
   ]
 }
