@@ -419,20 +419,24 @@
     {
       "topic": "TKI 1 Structure, Aerodynamics, TKI 5 Performance, Nav & SRS",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 1/2/3/4, Aerodynamics, Air Law & Meteorology",
+      "score": "6/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Aerodynamics: Pitch Angle vs Angle of Attack",
-    "TKI 5 W&B: Fwd vs Aft CG Symptoms",
-    "TKI 2 Fuel: Pumps & Gascolator Drain",
     "TKI 5 W&B: AVGAS Mass & Usable Fuel",
-    "Meteorology: EASA METAR/TAF Decoding",
     "Navigation: True, Magnetic & Compass Headings",
     "TKI 1 Equipment: Doors, Luggage & Lighting",
     "TKI 3 Rotors: Articulation & Droop-Stop Ring",
     "Meteorology: Warm Front Characteristics",
     "TKI 5 W&B: AVGAS Density & Usable Fuel Mass",
     "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits",
-    "TKI 5 Performance: Max Endurance vs Max Range"
+    "TKI 5 Performance: Max Endurance vs Max Range",
+    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
+    "Aerodynamics: Engine Failure in Hover (CW Rotor)",
+    "Meteorology: EASA METAR/TAF Decoding",
+    "TKI 1 General: POH Approval Split & DOA"
   ]
 }
