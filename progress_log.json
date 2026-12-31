@@ -431,10 +431,13 @@
     {
       "topic": "TKI 3 Transmission, Aerodynamics, TKI 5 Performance, Met & Nav + SRS",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 2 Electrical, Aerodynamics, TKI 4 & Air Law + SRS",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Meteorology: Warm Front Characteristics",
     "TKI 5 W&B: AVGAS Density & Usable Fuel Mass",
     "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits",
     "TKI 5 Performance: Max Endurance vs Max Range",
@@ -445,6 +448,7 @@
     "TKI 1 Equipment: Cabin heating & defogging",
     "EASA Comms: Radio failure (7600) & MAYDAY",
     "TKI 3 Transmission: Poly-V Belt & Clutch",
-    "TKI 3 Transmission: MGB & TGB Architecture"
+    "TKI 3 Transmission: MGB & TGB Architecture",
+    "Navigation: True, Magnetic & Compass Headings"
   ]
 }
