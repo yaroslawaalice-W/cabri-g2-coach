@@ -427,11 +427,13 @@
     {
       "topic": "TKI 1 Equipment & Engine, Aerodynamics, TKI 5 W&B, EASA Comms + SRS",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 3 Transmission, Aerodynamics, TKI 5 Performance, Met & Nav + SRS",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 1 Equipment: Doors, Luggage & Lighting",
-    "TKI 3 Rotors: Articulation & Droop-Stop Ring",
     "Meteorology: Warm Front Characteristics",
     "TKI 5 W&B: AVGAS Density & Usable Fuel Mass",
     "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits",
@@ -441,6 +443,8 @@
     "Meteorology: EASA METAR/TAF Decoding",
     "TKI 1 General: POH Approval Split & DOA",
     "TKI 1 Equipment: Cabin heating & defogging",
-    "EASA Comms: Radio failure (7600) & MAYDAY"
+    "EASA Comms: Radio failure (7600) & MAYDAY",
+    "TKI 3 Transmission: Poly-V Belt & Clutch",
+    "TKI 3 Transmission: MGB & TGB Architecture"
   ]
 }
