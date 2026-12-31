@@ -403,12 +403,13 @@
     {
       "topic": "TKI 2 Fuel, Aerodynamics, TKI 5 W&B, Air Law & Met",
       "score": "5/10"
+    },
+    {
+      "topic": "EHLE Ops, Navigation, TKI 1/5, Aero, HF & Comms",
+      "score": "7/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 5 Performance: IAS, CAS & TAS Conversions",
-    "EHLE & Ops: RWY 05 Circuit & Frequencies",
-    "TKI 1/2 General: POH Approval Split & Conversions",
     "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
     "Aerodynamics: Coriolis Effect & Lead-Lag Dampers",
     "Air Law: VFR Minimum Heights & Semi-Circular Levels",
@@ -417,6 +418,9 @@
     "TKI 5 W&B: Fwd vs Aft CG Symptoms",
     "TKI 2 Fuel: Pumps & Gascolator Drain",
     "TKI 5 W&B: AVGAS Mass & Usable Fuel",
-    "Meteorology: EASA METAR/TAF Decoding"
+    "Meteorology: EASA METAR/TAF Decoding",
+    "Navigation: True, Magnetic & Compass Headings",
+    "TKI 5 Performance: Max Endurance vs Max Range",
+    "TKI 1 Equipment: Doors, Luggage & Lighting"
   ]
 }
