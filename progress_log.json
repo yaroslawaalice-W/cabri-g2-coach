@@ -415,6 +415,10 @@
     {
       "topic": "TKI 1 Engine, TKI 2 Electrical, Aerodynamics, TKI 5 W&B & Air Law",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 1 Structure, Aerodynamics, TKI 5 Performance, Nav & SRS",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
@@ -424,11 +428,11 @@
     "TKI 5 W&B: AVGAS Mass & Usable Fuel",
     "Meteorology: EASA METAR/TAF Decoding",
     "Navigation: True, Magnetic & Compass Headings",
-    "TKI 5 Performance: Max Endurance vs Max Range",
     "TKI 1 Equipment: Doors, Luggage & Lighting",
     "TKI 3 Rotors: Articulation & Droop-Stop Ring",
     "Meteorology: Warm Front Characteristics",
     "TKI 5 W&B: AVGAS Density & Usable Fuel Mass",
-    "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits"
+    "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits",
+    "TKI 5 Performance: Max Endurance vs Max Range"
   ]
 }
