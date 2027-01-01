@@ -469,10 +469,13 @@
     {
       "topic": "TKI 1 Equipment & Structure, Aero, TKI 4 Limits & Autos, Nav + SRS",
       "score": "10/10"
+    },
+    {
+      "topic": "TKI 3 Rotors, Aerodynamics, TKI 5 W&B, Air Law & Met + SRS",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
     "TKI 1 Equipment: Lighting, Doors & Luggage Access",
     "Navigation: True, Magnetic & Compass Headings",
     "Human Factors: CO Poisoning, Hypoxia & Hyperventilation",
@@ -480,9 +483,10 @@
     "TKI 1 Equipment: Induction & Carb Heat",
     "TKI 1 Equipment: Doors, Luggage & Lighting",
     "TKI 3 Transmission: Poly-V Belt & Gas Spring",
-    "Meteorology: Radiation vs Advection Fog",
     "TKI 3 Transmission: MGB, TGB & Tail Driveshaft",
     "TKI 3 Transmission: MGB & TGB Architecture",
-    "TKI 2 Electrical: Cabin Circuit Breakers & Reset Rule"
+    "TKI 2 Electrical: Cabin Circuit Breakers & Reset Rule",
+    "Meteorology: Radiation vs Advection Fog",
+    "TKI 3 Rotors: Fenestron Architecture & Specs"
   ]
 }
