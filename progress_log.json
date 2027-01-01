@@ -453,11 +453,13 @@
     {
       "topic": "TKI 1 Equipment & Engine, Aero, TKI 4 Ops & Handling, HF + SRS",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 1 Equipment & Engine, Aerodynamics, TKI 4 & Human Factors + SRS",
+      "score": "8/10"
     }
   ],
   "weak_spots_to_drill": [
-    "Aerodynamics: Engine Failure in Hover (CW Rotor)",
-    "Meteorology: EASA METAR/TAF Decoding",
     "TKI 1 General: POH Approval Split & DOA",
     "TKI 1 Equipment: Cabin heating & defogging",
     "EASA Comms: Radio failure (7600) & MAYDAY",
@@ -467,6 +469,8 @@
     "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
     "TKI 1 Equipment: Lighting, Doors & Luggage Access",
     "Navigation: True, Magnetic & Compass Headings",
-    "Human Factors: CO Poisoning, Hypoxia & Hyperventilation"
+    "Human Factors: CO Poisoning, Hypoxia & Hyperventilation",
+    "Human Factors: CO, Hypoxia & Hyperventilation",
+    "TKI 1 Equipment: Induction & Carb Heat"
   ]
 }
