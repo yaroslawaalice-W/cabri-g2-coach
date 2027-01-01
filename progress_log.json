@@ -435,10 +435,13 @@
     {
       "topic": "TKI 2 Electrical, Aerodynamics, TKI 4 & Air Law + SRS",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 1 Structure & Equip, Aero, TKI 5 W&B, Nav & HF",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 5 W&B: AVGAS Density & Usable Fuel Mass",
     "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits",
     "TKI 5 Performance: Max Endurance vs Max Range",
     "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
@@ -449,6 +452,7 @@
     "EASA Comms: Radio failure (7600) & MAYDAY",
     "TKI 3 Transmission: Poly-V Belt & Clutch",
     "TKI 3 Transmission: MGB & TGB Architecture",
-    "Navigation: True, Magnetic & Compass Headings"
+    "Navigation: True, Magnetic & Compass Headings",
+    "TKI 5 W&B: CG Limits & Handling Symptoms"
   ]
 }
