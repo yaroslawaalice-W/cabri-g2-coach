@@ -457,13 +457,13 @@
     {
       "topic": "TKI 1 Equipment & Engine, Aerodynamics, TKI 4 & Human Factors + SRS",
       "score": "8/10"
+    },
+    {
+      "topic": "TKI 3 Transmission, TKI 1 Equipment, Aero, TKI 5 W&B & Met",
+      "score": "6/10"
     }
   ],
   "weak_spots_to_drill": [
-    "TKI 1 General: POH Approval Split & DOA",
-    "TKI 1 Equipment: Cabin heating & defogging",
-    "EASA Comms: Radio failure (7600) & MAYDAY",
-    "TKI 3 Transmission: Poly-V Belt & Clutch",
     "TKI 3 Transmission: MGB & TGB Architecture",
     "TKI 5 W&B: CG Limits & Handling Symptoms",
     "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
@@ -471,6 +471,10 @@
     "Navigation: True, Magnetic & Compass Headings",
     "Human Factors: CO Poisoning, Hypoxia & Hyperventilation",
     "Human Factors: CO, Hypoxia & Hyperventilation",
-    "TKI 1 Equipment: Induction & Carb Heat"
+    "TKI 1 Equipment: Induction & Carb Heat",
+    "TKI 1 Equipment: Doors, Luggage & Lighting",
+    "TKI 3 Transmission: Poly-V Belt & Gas Spring",
+    "Meteorology: Radiation vs Advection Fog",
+    "TKI 3 Transmission: MGB, TGB & Tail Driveshaft"
   ]
 }
