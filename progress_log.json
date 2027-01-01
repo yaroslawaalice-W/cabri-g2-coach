@@ -439,12 +439,15 @@
     {
       "topic": "TKI 1 Structure & Equip, Aero, TKI 5 W&B, Nav & HF",
       "score": "9/10"
+    },
+    {
+      "topic": "TKI 2 Electrical, TKI 4 Emergencies, Aerodynamics & Air Law",
+      "score": "9/10"
     }
   ],
   "weak_spots_to_drill": [
     "TKI 2 Electrical: MASTER Isolation & Direct-Battery Circuits",
     "TKI 5 Performance: Max Endurance vs Max Range",
-    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima",
     "Aerodynamics: Engine Failure in Hover (CW Rotor)",
     "Meteorology: EASA METAR/TAF Decoding",
     "TKI 1 General: POH Approval Split & DOA",
@@ -453,6 +456,7 @@
     "TKI 3 Transmission: Poly-V Belt & Clutch",
     "TKI 3 Transmission: MGB & TGB Architecture",
     "Navigation: True, Magnetic & Compass Headings",
-    "TKI 5 W&B: CG Limits & Handling Symptoms"
+    "TKI 5 W&B: CG Limits & Handling Symptoms",
+    "Air Law: Class G VMC & Helicopter Reduced-Speed Minima"
   ]
 }
